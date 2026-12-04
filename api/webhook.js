@@ -143,8 +143,8 @@ async function sendSwasthaPyalaLiveMenu(to) {
       const jsContent = await res.text();
       const itemMatches = [...jsContent.matchAll(/name:\s*["']([^"']+)["'][\s\S]*?price:\s*(\d+)/g)];
       if (itemMatches.length > 0) {
-        const topItems = itemMatches.slice(0, 12).map(m => `• ${m[1]} — ₹${m[2]}`).join("\n");
-        menuSummary = `\n📋 *हमारा स्पेशल मेन्यू (झलक):*\n${topItems}\n_(पूरा मेन्यू देखने के लिए नीचे बटन दबाएं)_\n`;
+        const topItems = itemMatches.slice(0, 8).map(m => `• ${m[1]} — ₹${m[2]}`).join("\n");
+        menuSummary = `\n📋 *हमारा स्पेशल मेन्यू:*\n${topItems}\n`;
       }
     }
   } catch (e) {
@@ -169,7 +169,7 @@ async function sendSwasthaPyalaLiveMenu(to) {
           menuSummary +
           "\n📍 *पता:* रुद्राक्ष वर्मा कॉम्प्लेक्स, राऊ-मंडलेश्वर रोड (SH-1), गवली पलासिया, महू\n" +
           "🌐 *वेबसाइट:* www.swasthapyala.in\n\n" +
-          "👇 *सीधा ऑनलाइन ऑर्डर करने या पूरा मेन्यू देखने के लिए नीचे क्लिक करें:*"
+          "👇 *पूरा मेन्यू देखने और ऑनलाइन ऑर्डर करने के लिए नीचे क्लिक करें:*"
       },
       footer: {
         text: "Swastha Pyala • Powered by DIGI AVES"
@@ -177,7 +177,7 @@ async function sendSwasthaPyalaLiveMenu(to) {
       action: {
         name: "cta_url",
         parameters: {
-          display_text: "ऑर्डर एवं मेन्यू देखें",
+          display_text: "Order Online",
           url: "https://www.swasthapyala.in/order.html"
         }
       }
