@@ -95,7 +95,7 @@ async function sendWelcomeMenu(to) {
       type: "list",
       header: {
         type: "text",
-        text: "Welcome to DIGI AVES Group of Services"
+        text: "DIGI AVES Group of Services"
       },
       body: {
         text: "नमस्ते! 🙏 *DIGI AVES Group of Services* में आपका हार्दिक स्वागत है।\n\n*Mission • Resilience • Reward*\n\nकृपया नीचे दी गई हमारी 3 प्रमुख सेवाओं में से अपनी आवश्यकता चुनें:"
@@ -104,7 +104,7 @@ async function sendWelcomeMenu(to) {
         text: "DIGI AVES • Mhow, Indore (M.P.)"
       },
       action: {
-        button: "सेवाएं चुनें (Services)",
+        button: "सेवाएं चुनें",
         sections: [
           {
             title: "Our Core Ventures",
@@ -116,12 +116,12 @@ async function sendWelcomeMenu(to) {
               },
               {
                 id: "service_realestate",
-                title: "DIGI AVES Real Estate",
+                title: "Real Estate Services",
                 description: "DIGI AVES Real Estate Services"
               },
               {
                 id: "service_digital",
-                title: "DIGI AVES Digital",
+                title: "Digital Services",
                 description: "DIGI AVES Digital Services"
               }
             ]
@@ -160,7 +160,7 @@ async function sendSwasthaPyalaLiveMenu(to) {
       type: "cta_url",
       header: {
         type: "text",
-        text: "Swastha Pyala - A Venture of DIGI AVES"
+        text: "Swastha Pyala Cafe"
       },
       body: {
         text:
@@ -177,7 +177,7 @@ async function sendSwasthaPyalaLiveMenu(to) {
       action: {
         name: "cta_url",
         parameters: {
-          display_text: "मेन्यू देखें एवं ऑर्डर करें",
+          display_text: "ऑर्डर एवं मेन्यू देखें",
           url: "https://www.swasthapyala.in/order.html"
         }
       }
