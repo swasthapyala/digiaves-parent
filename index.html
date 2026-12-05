@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="cuelinks-verification" content="VERIFY-CL-I9G2HTFV" />
-  <title>Digi Aves™ (Digi Aves Group of Services) | Real Estate, GST & Digital Services in Mhow, Indore</title>
+  <title>Digi Aves™ (Digi Aves Group of Services) | Real Estate, Swastha Pyala & Digital Services in Mhow, Indore</title>
   <meta name="description" content="Digi Aves™ (digiaves.in) in Mhow, Indore offers RERA-registered real estate advisory (agricultural land, plots, farmhouses), Swastha Pyala Cafe & Restaurant, and GST Suvidha Kendra digital compliance services. Mission-Resilience-Reward." />
-  <meta name="keywords" content="Digi Aves, DigiAves, Digiaap, Digi Aves Mhow, Digi Aves Real Estate Services, Digi Aves Digital Services, Property dealer in Mhow Indore, Agricultural land Pithampur Mhow, GST Suvidha Kendra Mhow, ITR filing Mhow, Gumasta license Mhow, MSME registration Mhow" />
+  <meta name="keywords" content="Digi Aves, DigiAves, Digiaap, Digi Aves Mhow, Digi Aves Real Estate Services, Digi Aves Digital Services, Swastha Pyala Cafe Mhow, Property dealer in Mhow Indore, Agricultural land Pithampur Mhow, GST Suvidha Kendra Mhow, ITR filing Mhow, Gumasta license Mhow, MSME registration Mhow" />
   <link rel="canonical" href="https://digiaves.in/" />
 
   <!-- Official Favicon & Social Preview Logo -->
@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="/logo.png" />
   <meta property="og:image" content="https://digiaves.in/logo.png" />
   <meta property="og:title" content="Digi Aves™ | Digi Aves Group of Services — Mhow, Indore" />
-  <meta property="og:description" content="Trusted real estate brokerage across Mhow, Indore, Pithampur & Ujjain, Swastha Pyala Wellness Cafe, and complete GST, ITR, PAN & licensing solutions." />
+  <meta property="og:description" content="Trusted real estate brokerage across Mhow, Indore, Pithampur & Ujjain, Swastha Pyala Cafe & Restaurant, and complete GST, ITR, PAN & licensing solutions." />
   <meta property="og:url" content="https://digiaves.in/" />
   <meta property="og:site_name" content="Digi Aves™" />
   <meta property="og:type" content="website" />
@@ -95,28 +95,53 @@
     nav a:hover { color: var(--teal); }
     .wa-nav { background: linear-gradient(135deg, #25D366, #128C7E); color: #fff !important; padding: 9px 18px; border-radius: 30px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(37,211,102,0.35); }
 
-    /* Dashboard Hero Banner */
-    .hero { background: radial-gradient(circle at top right, #00969E 0%, var(--teal) 45%, var(--dark) 100%); color: #fff; padding: 52px 5% 68px; position: relative; overflow: hidden; }
-    .hero-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+    /* Interactive Hero Carousel Banner */
+    .hero { background: radial-gradient(circle at top right, #00969E 0%, var(--teal) 45%, var(--dark) 100%); color: #fff; padding: 48px 5% 62px; position: relative; overflow: hidden; transition: background 0.5s ease; }
+    .hero.slide-bg-cafe { background: radial-gradient(circle at top right, #15803D 0%, var(--green) 50%, #062417 100%); }
+    .hero.slide-bg-digital { background: radial-gradient(circle at top right, #0F766E 0%, #1E3A5F 52%, var(--dark) 100%); }
+    .hero-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center; }
     @media (max-width: 860px) { .hero-inner { grid-template-columns: 1fr; text-align: center; } }
-    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); border: 1px solid rgba(237,225,199,0.45); color: var(--beige); padding: 6px 14px; border-radius: 30px; font-size: 0.76rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 16px; }
-    .hero h2 { font-family: 'DM Serif Display', serif; font-size: 2.9rem; margin-bottom: 14px; line-height: 1.15; letter-spacing: 0.3px; }
-    .hero p { color: #E2E8F0; font-size: 1.04rem; margin-bottom: 26px; max-width: 620px; }
-    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
-    @media (max-width: 860px) { .hero-btns { justify-content: center; } }
-    .btn { padding: 13px 24px; border-radius: 10px; text-decoration: none; font-weight: 700; transition: 0.2s; cursor: pointer; border: none; font-size: 0.94rem; display: inline-flex; align-items: center; gap: 8px; }
+
+    .carousel-wrapper { position: relative; min-height: 295px; display: flex; flex-direction: column; justify-content: space-between; }
+    .hero-slide { display: none; animation: slideFade 0.45s ease; }
+    .hero-slide.active { display: block; }
+    @keyframes slideFade { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
+
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.14); border: 1px solid rgba(237,225,199,0.45); color: var(--beige); padding: 6px 14px; border-radius: 30px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.9px; margin-bottom: 14px; }
+    .hero h2 { font-family: 'DM Serif Display', serif; font-size: 2.65rem; margin-bottom: 12px; line-height: 1.15; letter-spacing: 0.3px; }
+    .hero p { color: #E2E8F0; font-size: 1.02rem; margin-bottom: 22px; max-width: 620px; }
+    .hero-highlights { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    @media (max-width: 860px) { .hero-highlights, .hero-btns { justify-content: center; } }
+    .hl-chip { background: rgba(11,29,30,0.35); border: 1px solid rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; color: #fff; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { padding: 12px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; transition: 0.2s; cursor: pointer; border: none; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 8px; }
     .btn-saffron { background: var(--saffron); color: #fff; box-shadow: 0 6px 18px rgba(243,112,33,0.35); }
     .btn-saffron:hover { background: #d95d14; transform: translateY(-2px); }
     .btn-beige { background: var(--beige); color: var(--dark); }
     .btn-beige:hover { background: #fff; transform: translateY(-2px); }
 
+    /* Swastha Pyala Wellness Emblem Pill inside Slide 2 */
+    .sp-venture-pill { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.95); color: var(--green); padding: 7px 14px; border-radius: 12px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .sp-venture-pill span { font-family: 'DM Serif Display', serif; font-size: 1.05rem; font-weight: 700; }
+    .sp-venture-pill small { font-size: 0.72rem; font-weight: 800; color: var(--saffron); display: block; line-height: 1.1; }
+
+    /* Carousel Controls (Dots + Arrows) */
+    .carousel-controls { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+    @media (max-width: 860px) { .carousel-controls { justify-content: center; } }
+    .c-arrow { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; transition: 0.2s; }
+    .c-arrow:hover { background: var(--saffron); border-color: var(--saffron); }
+    .c-dots { display: flex; gap: 8px; }
+    .c-dot { width: 10px; height: 10px; border-radius: 20px; background: rgba(255,255,255,0.35); border: none; cursor: pointer; transition: 0.25s; }
+    .c-dot.active { width: 28px; background: var(--saffron); }
+    .c-label { font-size: 0.76rem; color: var(--beige); font-weight: 600; letter-spacing: 0.4px; }
+
     /* Hero Brand Showcase Card */
-    .hero-brand-card { background: #ffffff; border-radius: 22px; padding: 28px 24px; text-align: center; box-shadow: 0 20px 45px rgba(0,0,0,0.28); border: 2px solid var(--beige); }
-    .hero-brand-card img { height: 125px; width: auto; margin: 0 auto 12px; display: block; object-fit: contain; }
-    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #E2E8F0; }
+    .hero-brand-card { background: #ffffff; border-radius: 22px; padding: 26px 22px; text-align: center; box-shadow: 0 20px 45px rgba(0,0,0,0.28); border: 2px solid var(--beige); }
+    .hero-brand-card img { height: 120px; width: auto; margin: 0 auto 10px; display: block; object-fit: contain; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #E2E8F0; }
     .kpi-box { background: #F8FAFC; padding: 10px 6px; border-radius: 10px; }
-    .kpi-box strong { display: block; font-size: 1.05rem; color: var(--teal); font-weight: 800; }
-    .kpi-box span { font-size: 0.7rem; color: var(--slate); font-weight: 600; }
+    .kpi-box strong { display: block; font-size: 1rem; color: var(--teal); font-weight: 800; }
+    .kpi-box span { font-size: 0.68rem; color: var(--slate); font-weight: 600; }
 
     /* Main Dashboard Container */
     .container { max-width: 1180px; margin: 0 auto; padding: 48px 20px; }
@@ -237,19 +262,80 @@
     </nav>
   </header>
 
-  <!-- Dashboard Hero -->
-  <section class="hero">
+  <!-- Interactive 3-Pillar Hero Carousel -->
+  <section class="hero" id="hero-banner" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()">
     <div class="hero-inner">
-      <div>
-        <div class="badge">🇮🇳 VETERAN-LED ENTERPRISE • MP RERA &amp; MSME REGISTERED</div>
-        <h2>Digi Aves Group of Services</h2>
-        <p>RERA पंजीकृत रियल एस्टेट व लैंड एडवाइजरी, 100% शुगर-फ्री स्वस्त प्याला कैफ़े एवं रेस्टोरेंट, तथा GST सुविधा केंद्र व डिजिटल बिज़नेस समाधान — अब एक ही यूनिफ़ाइड डैशबोर्ड पर।</p>
-        <div class="hero-btns">
-          <a href="#ventures" class="btn btn-saffron">डैशबोर्ड सेवाएँ देखें ↓</a>
-          <a href="https://swasthapyala.in" target="_blank" rel="noopener noreferrer" class="btn btn-beige">🌿 Swastha Pyala वेबसाइट</a>
+      <div class="carousel-wrapper">
+
+        <!-- SLIDE 1: DIGI AVES REAL ESTATE -->
+        <div class="hero-slide active" data-theme="default">
+          <div class="badge">🏡 VERTICAL 1 • MP RERA REGISTERED REAL ESTATE ADVISORY</div>
+          <h2>Digi Aves Real Estate Services</h2>
+          <p>महू, इंदौर, पीथमपुर, सिमरोल, चोरल डैम व उज्जैन-खंडवा कॉरिडोर में 100% Title-Clear कृषि भूमि, वीकेंड फार्महाउस और रेजिडेंशियल/कमर्शियल प्लॉट्स।</p>
+          <div class="hero-highlights">
+            <span class="hl-chip">✓ RERA Registered</span>
+            <span class="hl-chip">✓ Farmhouse &amp; Agri Land</span>
+            <span class="hl-chip">✓ Bank Loan &amp; Registry</span>
+          </div>
+          <div class="hero-btns">
+            <button class="btn btn-saffron" onclick="jumpToVertical('realestate')">प्रॉपर्टी लिस्टिंग देखें ↓</button>
+            <a href="https://wa.me/918823882888?text=Namaste%20Digi%20Aves%20Real%20Estate,%20mujhe%20site%20visit%20book%20karni%20hai." target="_blank" rel="noopener noreferrer" class="btn btn-beige">📞 Site Visit बुक करें</a>
+          </div>
         </div>
+
+        <!-- SLIDE 2: SWASTHA PYALA WELLNESS CAFE & RESTAURANT -->
+        <div class="hero-slide" data-theme="slide-bg-cafe">
+          <div class="sp-venture-pill">
+            <span style="font-size:1.5rem;">🌿</span>
+            <div>
+              <span>Swastha Pyala Cafe &amp; Restaurant</span>
+              <small>स्वास्थ्य • शक्ति • समृद्धि | A Venture of Digi Aves Group</small>
+            </div>
+          </div>
+          <h2>100% शुगर-फ्री वैलनेस कैफ़े एवं श्रीअन्न किचन</h2>
+          <p>बिना रिफाइंड शुगर के गुड़ व शुद्ध शहद से बने हर्बल काढ़ा, तुलसी-अदरक चाय, अंकुरित स्प्राउट्स और देसी घी के मिलेट (श्रीअन्न) व्यंजन — अब महू में।</p>
+          <div class="hero-highlights">
+            <span class="hl-chip">🍯 Zero Refined Sugar</span>
+            <span class="hl-chip">🥗 100% Pure Veg &amp; Millet</span>
+            <span class="hl-chip">🛵 Zomato &amp; Direct Delivery</span>
+          </div>
+          <div class="hero-btns">
+            <button class="btn btn-saffron" onclick="jumpToVertical('cafe')">वैलनेस मेन्यू व ऑर्डर देखें ↓</button>
+            <a href="https://swasthapyala.in" target="_blank" rel="noopener noreferrer" class="btn btn-beige">🌿 swasthapyala.in खोलें</a>
+          </div>
+        </div>
+
+        <!-- SLIDE 3: DIGI AVES DIGITAL SERVICES & BANKING -->
+        <div class="hero-slide" data-theme="slide-bg-digital">
+          <div class="badge">💻 VERTICAL 3 • GST SUVIDHA KENDRA, IT &amp; BANKING DESK</div>
+          <h2>Digi Aves Digital &amp; Financial Services</h2>
+          <p>GST रजिस्ट्रेशन व फाइलिंग, ITR, FSSAI फ़ूड लाइसेंस, गुमास्ता, MSME Udyam, कस्टम POS सॉफ्टवेयर तथा HDFC, ICICI व SBI क्रेडिट कार्ड सेवाएँ।</p>
+          <div class="hero-highlights">
+            <span class="hl-chip">📑 GST • ITR • FSSAI</span>
+            <span class="hl-chip">🖥️ POS &amp; Web Solutions</span>
+            <span class="hl-chip">💳 Instant Credit Cards</span>
+          </div>
+          <div class="hero-btns">
+            <button class="btn btn-saffron" onclick="jumpToVertical('digital')">डिजिटल व बैंकिंग सेवाएँ ↓</button>
+            <a href="https://wa.me/916296408605?text=Namaste%20Digi%20Aves%20Digital%20Services,%20mujhe%20GST/License%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer" class="btn btn-beige">💬 GST / लाइसेंस सहायता</a>
+          </div>
+        </div>
+
+        <!-- Carousel Navigation Bar -->
+        <div class="carousel-controls">
+          <button class="c-arrow" onclick="moveSlide(-1)" aria-label="Previous Slide">❮</button>
+          <div class="c-dots">
+            <button class="c-dot active" onclick="goToSlide(0)" aria-label="Slide 1: Real Estate"></button>
+            <button class="c-dot" onclick="goToSlide(1)" aria-label="Slide 2: Swastha Pyala Wellness Cafe"></button>
+            <button class="c-dot" onclick="goToSlide(2)" aria-label="Slide 3: Digital Services"></button>
+          </div>
+          <button class="c-arrow" onclick="moveSlide(1)" aria-label="Next Slide">❯</button>
+          <span class="c-label" id="carousel-status">1 / 3 • Real Estate</span>
+        </div>
+
       </div>
 
+      <!-- Parent Brand Showcase Card -->
       <div class="hero-brand-card">
         <img src="/logo.png" alt="Digi Aves™ - Mission-Resilience-Reward" />
         <div style="font-size: 0.82rem; font-weight: 700; color: var(--teal-dark);">Digi Aves Group of Services • Mhow (M.P.)</div>
@@ -282,15 +368,15 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('realestate', this)">
+      <button id="tab-btn-realestate" class="tab-btn active" onclick="switchTab('realestate', this)">
         <div>🏡 Digi Aves Real Estate<small>Land, Farmhouse &amp; RERA Plots</small></div>
         <span>→</span>
       </button>
-      <button class="tab-btn green" onclick="switchTab('cafe', this)">
+      <button id="tab-btn-cafe" class="tab-btn green" onclick="switchTab('cafe', this)">
         <div>🌿 Swastha Pyala Cafe<small>100% Sugar-Free &amp; Millet Menu</small></div>
         <span>→</span>
       </button>
-      <button class="tab-btn saffron" onclick="switchTab('digital', this)">
+      <button id="tab-btn-digital" class="tab-btn saffron" onclick="switchTab('digital', this)">
         <div>💻 Digital, GST &amp; Banking<small>Taxation, Licenses &amp; Credit Cards</small></div>
         <span>→</span>
       </button>
@@ -632,6 +718,60 @@
       if (document.getElementById("link-olx")) document.getElementById("link-olx").href = AFFILIATE_LINKS.olx;
     });
 
+    /* === HERO CAROUSEL LOGIC === */
+    let currentSlide = 0;
+    let carouselTimer = null;
+    const slideLabels = [
+      "1 / 3 • Real Estate Services",
+      "2 / 3 • Swastha Pyala Wellness Cafe",
+      "3 / 3 • Digital & GST Services"
+    ];
+
+    function showSlide(index) {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.c-dot');
+      const hero = document.getElementById('hero-banner');
+      if (!slides.length) return;
+
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+
+      hero.classList.remove('slide-bg-cafe', 'slide-bg-digital');
+      const theme = slides[currentSlide].dataset.theme;
+      if (theme && theme !== 'default') hero.classList.add(theme);
+
+      const statusEl = document.getElementById('carousel-status');
+      if (statusEl) statusEl.innerText = slideLabels[currentSlide];
+    }
+
+    function moveSlide(step) {
+      showSlide(currentSlide + step);
+    }
+
+    function goToSlide(index) {
+      showSlide(index);
+    }
+
+    function pauseCarousel() {
+      if (carouselTimer) clearInterval(carouselTimer);
+    }
+
+    function resumeCarousel() {
+      pauseCarousel();
+      carouselTimer = setInterval(() => moveSlide(1), 4500);
+    }
+
+    resumeCarousel();
+
+    function jumpToVertical(tabName) {
+      const btn = document.getElementById('tab-btn-' + tabName);
+      if (btn) switchTab(tabName, btn);
+      const sec = document.getElementById('ventures');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* === VENTURES TABS & FILTERS === */
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
