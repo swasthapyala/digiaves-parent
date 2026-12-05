@@ -3,14 +3,13 @@ const VERIFY_TOKEN = "digiaves_secure_token_2026";
 const WHATSAPP_TOKEN = process.env.WHATSAPP_ACCESS_TOKEN;
 const PHONE_NUMBER_ID = process.env.WHATSAPP_PHONE_NUMBER_ID;
 
-// Meta में अप्रूव किए गए टेम्पलेट का सटीक नाम और भाषा
-const TEMPLATE_NAME = "call_followup_digiaves";
-const TEMPLATE_LANG = "en_US";
+// Default template name (आप URL में ?template=दूसरा_नाम भी दे सकते हैं)
+const DEFAULT_TEMPLATE_NAME = "call_followup_digiaves";
 
 const processedMessageIds = new Set();
 
 export default async function handler(req, res) {
-  // 1A. Call-to-WhatsApp Auto Follow-up
+  // 1A. Call-to-WhatsApp Auto Follow-up (Auto Language Detection: en_US -> en -> en_GB)
   if (req.method === "GET" && req.query.call_from) {
     const secret = req.query.secret;
     if (secret !== VERIFY_TOKEN) {
@@ -26,12 +25,32 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Invalid phone number" });
     }
 
-    const apiResult = await sendCallFollowupTemplate(rawPhone);
+    const templateName = req.query.template || DEFAULT_TEMPLATE_NAME;
+    const languagesToTry = req.query.lang
+      ? [req.query.lang]
+      : ["en_US", "en", "en_GB", "hi"];
+
+    let lastResponse = null;
+    let matchedLang = null;
+
+    for (const langCode of languagesToTry) {
+      const apiResult = await sendCallFollowupTemplate(rawPhone, templateName, langCode);
+      lastResponse = apiResult;
+      if (apiResult?.messages) {
+        matchedLang = langCode;
+        break;
+      }
+      // यदि एरर #132001 (translation mismatch) के अलावा कोई और एरर है तो तुरंत रुकें
+      if (apiResult?.error?.code !== 132001) {
+        break;
+      }
+    }
+
     return res.status(200).json({
       to: rawPhone,
-      template_used: TEMPLATE_NAME,
-      language_used: TEMPLATE_LANG,
-      meta_response: apiResult
+      template_used: templateName,
+      matched_language: matchedLang,
+      meta_response: lastResponse
     });
   }
 
@@ -138,15 +157,15 @@ export default async function handler(req, res) {
   }
 }
 
-async function sendCallFollowupTemplate(to) {
+async function sendCallFollowupTemplate(to, templateName, langCode) {
   const payload = {
     messaging_product: "whatsapp",
     to: to,
     type: "template",
     template: {
-      name: TEMPLATE_NAME,
+      name: templateName,
       language: {
-        code: TEMPLATE_LANG
+        code: langCode
       }
     }
   };
