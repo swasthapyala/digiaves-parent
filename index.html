@@ -147,10 +147,16 @@
     .card p { color: var(--slate); font-size: 0.92rem; margin-bottom: 14px; }
     .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #CBD5E1; gap: 10px; }
     .price { font-weight: 800; color: var(--green); font-size: 0.96rem; }
-    .action-btn { background: var(--teal); color: #fff; padding: 9px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.86rem; cursor: pointer; border: none; transition: 0.2s; }
+    .action-btn { background: var(--teal); color: #fff; padding: 9px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.86rem; cursor: pointer; border: none; transition: 0.2s; display: inline-block; text-align: center; }
     .action-btn:hover { opacity: 0.92; }
     .action-btn.green { background: var(--green); }
     .action-btn.saffron { background: var(--saffron); }
+
+    /* Credit Card Sub-section inside Digital Tab */
+    .cc-divider { margin-top: 36px; padding-top: 28px; border-top: 2px dashed #CBD5E1; }
+    .cc-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .cc-head h3 { font-family: 'DM Serif Display', serif; font-size: 1.55rem; color: var(--dark); }
+    .cc-pill { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; font-size: 0.76rem; font-weight: 800; padding: 4px 12px; border-radius: 20px; }
 
     /* Filter Bar */
     .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
@@ -272,7 +278,7 @@
         <span class="sec-tag">UNIFIED OPERATIONS CONSOLE</span>
         <h2>Digi Aves Group — हमारे तीनों प्रमुख प्रभाग</h2>
       </div>
-      <p>नीचे दिए गए प्रभाग चुनकर प्रॉपर्टी एक्सप्लोर करें, ऑनलाइन ऑर्डर लगाएं या बिज़नेस सर्विस बुक करें</p>
+      <p>नीचे दिए गए प्रभाग चुनकर प्रॉपर्टी एक्सप्लोर करें, ऑनलाइन ऑर्डर लगाएं या डिजिटल व बैंकिंग सर्विस बुक करें</p>
     </div>
 
     <div class="tabs">
@@ -285,7 +291,7 @@
         <span>→</span>
       </button>
       <button class="tab-btn saffron" onclick="switchTab('digital', this)">
-        <div>💻 Digital &amp; GST Kendra<small>Taxation, Licenses &amp; POS Software</small></div>
+        <div>💻 Digital, GST &amp; Banking<small>Taxation, Licenses &amp; Credit Cards</small></div>
         <span>→</span>
       </button>
     </div>
@@ -391,7 +397,7 @@
       </div>
     </div>
 
-    <!-- TAB 3: DIGITAL SERVICES -->
+    <!-- TAB 3: DIGITAL SERVICES & BANKING CREDIT CARDS -->
     <div id="tab-digital" class="tab-panel">
       <div class="grid">
         <div class="card saffron">
@@ -427,6 +433,55 @@
           <div class="price-row">
             <span class="price">Custom Solutions</span>
             <a class="action-btn saffron" href="https://wa.me/918823882888?text=Namaste%20Digi%20Aves,%20mujhe%20Website/POS%20Software%20ke%20liye%20baat%20karni%20hai." target="_blank" rel="noopener noreferrer">डेमो देखें</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instant Credit Card Apply Hub inside Digital Services -->
+      <div class="cc-divider">
+        <div class="cc-head">
+          <h3>💳 Instant Credit Card &amp; Banking Desk (Digi Aves Partner Links)</h3>
+          <span class="cc-pill">100% Online KYC • Fast Approval</span>
+        </div>
+
+        <div class="grid">
+          <!-- HDFC Swiggy Orange Card -->
+          <div class="card saffron">
+            <div>
+              <span class="tag">HDFC SWIGGY ORANGE CARD</span>
+              <h3>🟠 HDFC Bank Credit Card</h3>
+              <p>HDFC Swiggy Orange Card और अन्य प्रीमियम क्रेडिट कार्ड्स पर 10% तक कैशबैक व वेलकम बेनिफ़िट्स के लिए सीधे अप्लाई करें।</p>
+            </div>
+            <div class="price-row">
+              <span class="price">Instant Digital Apply</span>
+              <a class="action-btn saffron" href="https://bitli.in/nq4ZP1Z" target="_blank" rel="noopener noreferrer nofollow sponsored">Apply HDFC Card ↗</a>
+            </div>
+          </div>
+
+          <!-- ICICI Bank Credit Card -->
+          <div class="card">
+            <div>
+              <span class="tag">ZERO JOINING FEE OFFERS</span>
+              <h3>🏦 ICICI Bank Credit Card</h3>
+              <p>इंस्टेंट ऑनलाइन अप्रूवल, रिवॉर्ड पॉइंट्स और शॉपिंग ऑफ़र्स के साथ ICICI Bank क्रेडिट कार्ड के लिए आवेदन करें।</p>
+            </div>
+            <div class="price-row">
+              <span class="price">Quick Approval</span>
+              <a class="action-btn" href="https://bitli.in/2Z01K74" target="_blank" rel="noopener noreferrer nofollow sponsored">Apply ICICI Card ↗</a>
+            </div>
+          </div>
+
+          <!-- SBI Credit Card -->
+          <div class="card green">
+            <div>
+              <span class="tag">SHOPPING &amp; FUEL REWARDS</span>
+              <h3>💠 SBI Credit Card</h3>
+              <p>ऑनलाइन शॉपिंग, ट्रैवल और फ़्यूल सरचार्ज वेवर के लिए SBI Card के बेस्ट ऑफ़र्स ऑनलाइन चेक व अप्लाई करें।</p>
+            </div>
+            <div class="price-row">
+              <span class="price">Verified Partner Link</span>
+              <a class="action-btn green" href="https://bitli.in/FDQ9tWF" target="_blank" rel="noopener noreferrer nofollow sponsored">Apply SBI Card ↗</a>
+            </div>
           </div>
         </div>
       </div>
@@ -498,7 +553,7 @@
       </div>
 
       <p class="hub-disclosure">
-        Affiliate Disclosure: Zomato एवं Swiggy के पार्टनर लिंक्स में एफिलिएट ट्रैकिंग कोड शामिल हो सकते हैं, जिससे आपको कोई अतिरिक्त शुल्क नहीं लगता। रियल एस्टेट सेवाएँ सीधे Digi Aves Real Estate Services (Mhow, MP) द्वारा संचालित हैं।
+        Affiliate Disclosure: Zomato, Swiggy एवं बैंकिंग/क्रेडिट कार्ड के पार्टनर लिंक्स में एफिलिएट ट्रैकिंग कोड शामिल हो सकते हैं, जिससे आपको कोई अतिरिक्त शुल्क नहीं लगता। रियल एस्टेट सेवाएँ सीधे Digi Aves Real Estate Services (Mhow, MP) द्वारा संचालित हैं।
       </p>
     </div>
   </section>
@@ -523,7 +578,7 @@
           <select id="cust-service">
             <option value="Real Estate Property">🏡 Digi Aves Real Estate (Plot / Land / Farmhouse)</option>
             <option value="Swastha Pyala Order">🌿 Swastha Pyala Cafe (Food Order / Catering)</option>
-            <option value="Digital & GST Service">💻 Digi Aves Digital Services (GST / ITR / FSSAI / Software)</option>
+            <option value="Digital & GST Service">💻 Digi Aves Digital Services (GST / ITR / FSSAI / Credit Card)</option>
           </select>
         </div>
         <div class="form-group">
@@ -544,7 +599,7 @@
       <div class="wa-popup-body">
         <a class="wa-opt" href="https://wa.me/918823882888?text=1" target="_blank" rel="noopener noreferrer">1. 🌿 Swastha Pyala Order / Menu</a>
         <a class="wa-opt" href="https://wa.me/918823882888?text=2" target="_blank" rel="noopener noreferrer">2. 🏡 Digi Aves Real Estate &amp; Site Visit</a>
-        <a class="wa-opt" href="https://wa.me/916296408605?text=3" target="_blank" rel="noopener noreferrer">3. 💻 GST, ITR, FSSAI &amp; Software</a>
+        <a class="wa-opt" href="https://wa.me/916296408605?text=3" target="_blank" rel="noopener noreferrer">3. 💻 GST, ITR, FSSAI &amp; Banking</a>
       </div>
     </div>
     <button class="wa-float-btn" onclick="toggleWaPopup()">💬 WhatsApp Online (1-2-3)</button>
@@ -561,7 +616,6 @@
   <script>
     /**
      * 🔧 MONETIZATION AFFILIATE LINKS CONFIG
-     * Cuelinks / Admitad / vCommission se tracking link milne par niche diye gaye URLs badal dein.
      */
     const AFFILIATE_LINKS = {
       zomato: "https://www.zomato.com/indore/swastha-pyala-cafe-restaurant-mhow",
@@ -624,11 +678,6 @@
       p.style.display = (p.style.display === 'block') ? 'none' : 'block';
     }
   </script>
-  function toggleWaPopup() {
-      const p = document.getElementById('wa-popup');
-      p.style.display = (p.style.display === 'block') ? 'none' : 'block';
-    }
-  </script>
 
   <!-- Cuelinks Auto-Monetization Script (Channel ID: 340497) -->
   <script type='text/javascript'>
@@ -642,7 +691,5 @@
         document.getElementsByTagName('body')[0].appendChild(s);
       }());
   </script>
-</body>
-</html>
 </body>
 </html>
