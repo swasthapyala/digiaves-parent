@@ -3,13 +3,14 @@ const VERIFY_TOKEN = "digiaves_secure_token_2026";
 const WHATSAPP_TOKEN = process.env.WHATSAPP_ACCESS_TOKEN;
 const PHONE_NUMBER_ID = process.env.WHATSAPP_PHONE_NUMBER_ID;
 
-// Default template name (आप URL में ?template=दूसरा_नाम भी दे सकते हैं)
+// Meta में अप्रूव किए गए टेम्पलेट का नाम और हेडर इमेज URL
 const DEFAULT_TEMPLATE_NAME = "call_followup_digiaves";
+const TEMPLATE_HEADER_IMAGE_URL = "https://digiaves.in/wp-content/uploads/2026/03/digiaves-logo.png";
 
 const processedMessageIds = new Set();
 
 export default async function handler(req, res) {
-  // 1A. Call-to-WhatsApp Auto Follow-up (Auto Language Detection: en_US -> en -> en_GB)
+  // 1A. Call-to-WhatsApp Auto Follow-up (With Image Header Support)
   if (req.method === "GET" && req.query.call_from) {
     const secret = req.query.secret;
     if (secret !== VERIFY_TOKEN) {
@@ -26,6 +27,7 @@ export default async function handler(req, res) {
     }
 
     const templateName = req.query.template || DEFAULT_TEMPLATE_NAME;
+    const headerImg = req.query.img || TEMPLATE_HEADER_IMAGE_URL;
     const languagesToTry = req.query.lang
       ? [req.query.lang]
       : ["en_US", "en", "en_GB", "hi"];
@@ -34,13 +36,12 @@ export default async function handler(req, res) {
     let matchedLang = null;
 
     for (const langCode of languagesToTry) {
-      const apiResult = await sendCallFollowupTemplate(rawPhone, templateName, langCode);
+      const apiResult = await sendCallFollowupTemplate(rawPhone, templateName, langCode, headerImg);
       lastResponse = apiResult;
       if (apiResult?.messages) {
         matchedLang = langCode;
         break;
       }
-      // यदि एरर #132001 (translation mismatch) के अलावा कोई और एरर है तो तुरंत रुकें
       if (apiResult?.error?.code !== 132001) {
         break;
       }
@@ -157,7 +158,7 @@ export default async function handler(req, res) {
   }
 }
 
-async function sendCallFollowupTemplate(to, templateName, langCode) {
+async function sendCallFollowupTemplate(to, templateName, langCode, headerImgUrl) {
   const payload = {
     messaging_product: "whatsapp",
     to: to,
@@ -166,7 +167,20 @@ async function sendCallFollowupTemplate(to, templateName, langCode) {
       name: templateName,
       language: {
         code: langCode
-      }
+      },
+      components: [
+        {
+          type: "header",
+          parameters: [
+            {
+              type: "image",
+              image: {
+                link: headerImgUrl
+              }
+            }
+          ]
+        }
+      ]
     }
   };
   return await callWhatsAppAPI(payload);
