@@ -3,11 +3,36 @@ const VERIFY_TOKEN = "digiaves_secure_token_2026";
 const WHATSAPP_TOKEN = process.env.WHATSAPP_ACCESS_TOKEN;
 const PHONE_NUMBER_ID = process.env.WHATSAPP_PHONE_NUMBER_ID;
 
+// Meta में अप्रूव किए गए टेम्पलेट का सटीक नाम और भाषा
+const TEMPLATE_NAME = "call_followup_digiaves";
+const TEMPLATE_LANG = "en"; // यदि आपने English (US) चुना है तो "en_US" लिखें
+
 // डुप्लीकेट या Meta Retry मैसेज रोकने के लिए मेमोरी सेट
 const processedMessageIds = new Set();
 
 export default async function handler(req, res) {
-  // 1. Meta Webhook Verification (GET Request)
+  // 1A. Call-to-WhatsApp Auto Follow-up (जब फोन कॉल कटने पर नंबर आए)
+  if (req.method === "GET" && req.query.call_from) {
+    const secret = req.query.secret;
+    if (secret !== VERIFY_TOKEN) {
+      return res.status(403).json({ error: "Unauthorized" });
+    }
+
+    // नंबर साफ करें और आगे 91 लगाएं (यदि 10 अंकों का भारतीय नंबर है)
+    let rawPhone = String(req.query.call_from).replace(/\D/g, "");
+    if (rawPhone.length === 10) {
+      rawPhone = "91" + rawPhone;
+    }
+
+    if (rawPhone.length < 11) {
+      return res.status(400).json({ error: "Invalid phone number" });
+    }
+
+    await sendCallFollowupTemplate(rawPhone);
+    return res.status(200).json({ status: "Template sent", to: rawPhone });
+  }
+
+  // 1B. Meta Webhook Verification (GET Request)
   if (req.method === "GET") {
     const mode = req.query["hub.mode"];
     const token = req.query["hub.verify_token"];
@@ -26,14 +51,12 @@ export default async function handler(req, res) {
     if (body.object === "whatsapp_business_account") {
       try {
         const value = body.entry?.[0]?.changes?.[0]?.value;
-
-        // केवल असली यूज़र मैसेज पर ही काम करें (statuses या पुराने retry को अनदेखा करें)
         const message = value?.messages?.[0];
         if (!message) {
           return res.status(200).send("NO_NEW_MESSAGE");
         }
 
-        // 1) डुप्लीकेट ID रोकें
+        // डुप्लीकेट ID रोकें
         const msgId = message.id;
         if (processedMessageIds.has(msgId)) {
           return res.status(200).send("ALREADY_PROCESSED");
@@ -44,7 +67,7 @@ export default async function handler(req, res) {
           processedMessageIds.delete(firstKey);
         }
 
-        // 2) रात में आने वाले Meta Retry (2 मिनट से पुराने मैसेज) को रोकें
+        // 2 मिनट से पुराने Meta Retry रोकें
         const msgTimestamp = Number(message.timestamp) * 1000;
         if (Date.now() - msgTimestamp > 2 * 60 * 1000) {
           return res.status(200).send("STALE_RETRY_IGNORED");
@@ -53,7 +76,6 @@ export default async function handler(req, res) {
         const from = message.from;
         const msgType = message.type;
 
-        // जब कस्टमर टेक्स्ट मैसेज भेजे
         if (msgType === "text") {
           const text = message.text.body.toLowerCase().trim();
 
@@ -76,7 +98,6 @@ export default async function handler(req, res) {
           }
         }
 
-        // जब कस्टमर मेनू लिस्ट या बटन पर क्लिक करे
         if (msgType === "interactive") {
           const selectedId =
             message.interactive?.list_reply?.id ||
@@ -114,6 +135,22 @@ export default async function handler(req, res) {
     }
     return res.status(404).send("Not Found");
   }
+}
+
+// कॉल कटने के बाद अप्रूव्ड टेम्पलेट भेजने का फंक्शन
+async function sendCallFollowupTemplate(to) {
+  const payload = {
+    messaging_product: "whatsapp",
+    to: to,
+    type: "template",
+    template: {
+      name: TEMPLATE_NAME,
+      language: {
+        code: TEMPLATE_LANG
+      }
+    }
+  };
+  await callWhatsAppAPI(payload);
 }
 
 // 1. मुख्य वेलकम मेनू (DIGI AVES Group of Services)
