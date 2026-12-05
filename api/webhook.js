@@ -5,20 +5,18 @@ const PHONE_NUMBER_ID = process.env.WHATSAPP_PHONE_NUMBER_ID;
 
 // Meta में अप्रूव किए गए टेम्पलेट का सटीक नाम और भाषा
 const TEMPLATE_NAME = "call_followup_digiaves";
-const TEMPLATE_LANG = "en"; // यदि आपने English (US) चुना है तो "en_US" लिखें
+const TEMPLATE_LANG = "en_US";
 
-// डुप्लीकेट या Meta Retry मैसेज रोकने के लिए मेमोरी सेट
 const processedMessageIds = new Set();
 
 export default async function handler(req, res) {
-  // 1A. Call-to-WhatsApp Auto Follow-up (जब फोन कॉल कटने पर नंबर आए)
+  // 1A. Call-to-WhatsApp Auto Follow-up
   if (req.method === "GET" && req.query.call_from) {
     const secret = req.query.secret;
     if (secret !== VERIFY_TOKEN) {
       return res.status(403).json({ error: "Unauthorized" });
     }
 
-    // नंबर साफ करें और आगे 91 लगाएं (यदि 10 अंकों का भारतीय नंबर है)
     let rawPhone = String(req.query.call_from).replace(/\D/g, "");
     if (rawPhone.length === 10) {
       rawPhone = "91" + rawPhone;
@@ -28,8 +26,13 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Invalid phone number" });
     }
 
-    await sendCallFollowupTemplate(rawPhone);
-    return res.status(200).json({ status: "Template sent", to: rawPhone });
+    const apiResult = await sendCallFollowupTemplate(rawPhone);
+    return res.status(200).json({
+      to: rawPhone,
+      template_used: TEMPLATE_NAME,
+      language_used: TEMPLATE_LANG,
+      meta_response: apiResult
+    });
   }
 
   // 1B. Meta Webhook Verification (GET Request)
@@ -56,7 +59,6 @@ export default async function handler(req, res) {
           return res.status(200).send("NO_NEW_MESSAGE");
         }
 
-        // डुप्लीकेट ID रोकें
         const msgId = message.id;
         if (processedMessageIds.has(msgId)) {
           return res.status(200).send("ALREADY_PROCESSED");
@@ -67,7 +69,6 @@ export default async function handler(req, res) {
           processedMessageIds.delete(firstKey);
         }
 
-        // 2 मिनट से पुराने Meta Retry रोकें
         const msgTimestamp = Number(message.timestamp) * 1000;
         if (Date.now() - msgTimestamp > 2 * 60 * 1000) {
           return res.status(200).send("STALE_RETRY_IGNORED");
@@ -137,7 +138,6 @@ export default async function handler(req, res) {
   }
 }
 
-// कॉल कटने के बाद अप्रूव्ड टेम्पलेट भेजने का फंक्शन
 async function sendCallFollowupTemplate(to) {
   const payload = {
     messaging_product: "whatsapp",
@@ -150,10 +150,9 @@ async function sendCallFollowupTemplate(to) {
       }
     }
   };
-  await callWhatsAppAPI(payload);
+  return await callWhatsAppAPI(payload);
 }
 
-// 1. मुख्य वेलकम मेनू (DIGI AVES Group of Services)
 async function sendWelcomeMenu(to) {
   const payload = {
     messaging_product: "whatsapp",
@@ -202,7 +201,6 @@ async function sendWelcomeMenu(to) {
   await callWhatsAppAPI(payload);
 }
 
-// 2. Real Estate लोकेशन चुनने का मेनू
 async function sendRealEstateLocationMenu(to) {
   const payload = {
     messaging_product: "whatsapp",
@@ -244,7 +242,6 @@ async function sendRealEstateLocationMenu(to) {
   await callWhatsAppAPI(payload);
 }
 
-// 3. महू (Mhow) की पूरी उपलब्ध इन्वेंटरी
 async function sendMhowInventory(to) {
   const inventoryText =
     "🏡 *DIGI AVES Real Estate — Mhow Available Inventory*\n\n" +
@@ -272,7 +269,6 @@ async function sendMhowInventory(to) {
   await sendTextMessage(to, inventoryText);
 }
 
-// 4. पीथमपुर, मांडलेश्वर, महेश्वर या अन्य लोकेशन के लिए संदेश
 async function sendOtherLocationMessage(to) {
   const otherText =
     "📍 *DIGI AVES Real Estate — Pithampur, Mandleshwar, Maheshwar & Indore*\n\n" +
@@ -283,7 +279,6 @@ async function sendOtherLocationMessage(to) {
   await sendTextMessage(to, otherText);
 }
 
-// 5. swasthapyala.in से लाइव मेन्यू खींचकर भेजने का फंक्शन
 async function sendSwasthaPyalaLiveMenu(to) {
   let menuSummary = "";
 
@@ -356,7 +351,9 @@ async function callWhatsAppAPI(payload) {
     },
     body: JSON.stringify(payload)
   });
+  const data = await response.json();
   if (!response.ok) {
-    console.error("WhatsApp API Error:", await response.json());
+    console.error("WhatsApp API Error:", data);
   }
+  return data;
 }
