@@ -3,6 +3,9 @@ const VERIFY_TOKEN = "digiaves_secure_token_2026";
 const WHATSAPP_TOKEN = process.env.WHATSAPP_ACCESS_TOKEN;
 const PHONE_NUMBER_ID = process.env.WHATSAPP_PHONE_NUMBER_ID;
 
+// डुप्लीकेट या Meta Retry मैसेज रोकने के लिए मेमोरी सेट
+const processedMessageIds = new Set();
+
 export default async function handler(req, res) {
   // 1. Meta Webhook Verification (GET Request)
   if (req.method === "GET") {
@@ -22,69 +25,98 @@ export default async function handler(req, res) {
 
     if (body.object === "whatsapp_business_account") {
       try {
-        const message = body.entry?.[0]?.changes?.[0]?.value?.messages?.[0];
+        const value = body.entry?.[0]?.changes?.[0]?.value;
 
-        if (message) {
-          const from = message.from;
-          const msgType = message.type;
+        // केवल असली यूज़र मैसेज पर ही काम करें (statuses या पुराने retry को अनदेखा करें)
+        const message = value?.messages?.[0];
+        if (!message) {
+          return res.status(200).send("NO_NEW_MESSAGE");
+        }
 
-          // किसी भी Hi / Hello / Shyam / DIGI AVES पर मेन वेलकम मेनू भेजें
-          if (msgType === "text") {
-            const text = message.text.body.toLowerCase().trim();
-            if (text === "menu" || text === "swastha pyala" || text === "cafe menu") {
-              await sendSwasthaPyalaLiveMenu(from);
-            } else {
-              await sendWelcomeMenu(from);
-            }
-          }
+        // 1) डुप्लीकेट ID रोकें
+        const msgId = message.id;
+        if (processedMessageIds.has(msgId)) {
+          return res.status(200).send("ALREADY_PROCESSED");
+        }
+        processedMessageIds.add(msgId);
+        if (processedMessageIds.size > 500) {
+          const firstKey = processedMessageIds.values().next().value;
+          processedMessageIds.delete(firstKey);
+        }
 
-          // जब कस्टमर मेनू लिस्ट या बटन पर क्लिक करे
-          if (msgType === "interactive") {
-            const selectedId =
-              message.interactive?.list_reply?.id ||
-              message.interactive?.button_reply?.id;
+        // 2) रात में आने वाले Meta Retry (2 मिनट से पुराने मैसेज) को रोकें
+        const msgTimestamp = Number(message.timestamp) * 1000;
+        if (Date.now() - msgTimestamp > 2 * 60 * 1000) {
+          return res.status(200).send("STALE_RETRY_IGNORED");
+        }
 
-            if (selectedId === "service_cafe") {
-              await sendSwasthaPyalaLiveMenu(from);
-            } else if (selectedId === "service_realestate") {
-              await sendTextMessage(
-                from,
-                "🏡 *DIGI AVES Real Estate Services*\n\n" +
-                "महू, इंदौर, पीथमपुर, उज्जैन, खंडवा, खरगोन और धार में विश्वसनीय प्रॉपर्टी सलाहकार।\n\n" +
-                "✅ एग्रीकल्चर लैंड एवं फार्महाउस प्लॉट्स\n" +
-                "✅ रेजिडेंशियल एवं कमर्शियल प्रॉपर्टी\n" +
-                "✅ टाइटल-क्लियर डील एवं बाउंड्री फेंसिंग\n\n" +
-                "🌐 *वेबसाइट:* https://digiaves.in\n" +
-                "📞 *संपर्क:* +91 8823882888 / 6296408605\n\n" +
-                "कृपया अपनी पसंदीदा लोकेशन और बजट लिखें, हमारी टीम जल्द संपर्क करेगी।"
-              );
-            } else if (selectedId === "service_digital") {
-              await sendTextMessage(
-                from,
-                "💻 *DIGI AVES Digital Services*\n\n" +
-                "आपके बिज़नेस के लिए संपूर्ण डिजिटल और टैक्स समाधान:\n\n" +
-                "✅ GST रजिस्ट्रेशन एवं रिटर्न फाइलिंग\n" +
-                "✅ Income Tax Return (ITR) एवं PAN सेवाएं\n" +
-                "✅ गुमास्ता, फूड लाइसेंस एवं MSME रजिस्ट्रेशन\n" +
-                "✅ कस्टम वेबसाइट एवं सॉफ्टवेयर डेवलपमेंट\n\n" +
-                "🌐 *वेबसाइट:* https://digiaves.in\n" +
-                "📞 *संपर्क:* +91 8823882888 / 6296408605\n\n" +
-                "आपको किस सेवा की आवश्यकता है? कृपया यहाँ मैसेज करें।"
-              );
-            }
+        const from = message.from;
+        const msgType = message.type;
+
+        // जब कस्टमर टेक्स्ट मैसेज भेजे
+        if (msgType === "text") {
+          const text = message.text.body.toLowerCase().trim();
+
+          if (text === "menu" || text === "swastha pyala" || text === "cafe menu") {
+            await sendSwasthaPyalaLiveMenu(from);
+          } else if (text === "mhow" || text === "महू") {
+            await sendMhowInventory(from);
+          } else if (
+            text.includes("pithampur") ||
+            text.includes("mandleshwar") ||
+            text.includes("maheshwar") ||
+            text.includes("indore") ||
+            text.includes("पीथमपुर") ||
+            text.includes("मंडलेश्वर") ||
+            text.includes("महेश्वर")
+          ) {
+            await sendOtherLocationMessage(from);
+          } else {
+            await sendWelcomeMenu(from);
           }
         }
+
+        // जब कस्टमर मेनू लिस्ट या बटन पर क्लिक करे
+        if (msgType === "interactive") {
+          const selectedId =
+            message.interactive?.list_reply?.id ||
+            message.interactive?.button_reply?.id;
+
+          if (selectedId === "service_cafe") {
+            await sendSwasthaPyalaLiveMenu(from);
+          } else if (selectedId === "service_realestate") {
+            await sendRealEstateLocationMenu(from);
+          } else if (selectedId === "loc_mhow") {
+            await sendMhowInventory(from);
+          } else if (selectedId === "loc_other") {
+            await sendOtherLocationMessage(from);
+          } else if (selectedId === "service_digital") {
+            await sendTextMessage(
+              from,
+              "💻 *DIGI AVES Digital Services*\n\n" +
+              "आपके बिज़नेस के लिए संपूर्ण डिजिटल और टैक्स समाधान:\n\n" +
+              "✅ GST रजिस्ट्रेशन एवं रिटर्न फाइलिंग\n" +
+              "✅ Income Tax Return (ITR) एवं PAN सेवाएं\n" +
+              "✅ गुमास्ता, फूड लाइसेंस एवं MSME रजिस्ट्रेशन\n" +
+              "✅ कस्टम वेबसाइट एवं सॉफ्टवेयर डेवलपमेंट\n\n" +
+              "🌐 *वेबसाइट:* https://digiaves.in\n" +
+              "📞 *संपर्क:* +91 8823882888 / 6296408605\n\n" +
+              "आपको किस सेवा की आवश्यकता है? कृपया यहाँ मैसेज करें।"
+            );
+          }
+        }
+
         return res.status(200).send("EVENT_RECEIVED");
       } catch (error) {
         console.error("Webhook Error:", error);
-        return res.status(500).send("Internal Server Error");
+        return res.status(200).send("ERROR_HANDLED");
       }
     }
     return res.status(404).send("Not Found");
   }
 }
 
-// मुख्य वेलकम मेनू (DIGI AVES Group of Services)
+// 1. मुख्य वेलकम मेनू (DIGI AVES Group of Services)
 async function sendWelcomeMenu(to) {
   const payload = {
     messaging_product: "whatsapp",
@@ -133,7 +165,88 @@ async function sendWelcomeMenu(to) {
   await callWhatsAppAPI(payload);
 }
 
-// swasthapyala.in से लाइव मेन्यू खींचकर भेजने का फंक्शन
+// 2. Real Estate लोकेशन चुनने का मेनू
+async function sendRealEstateLocationMenu(to) {
+  const payload = {
+    messaging_product: "whatsapp",
+    recipient_type: "individual",
+    to: to,
+    type: "interactive",
+    interactive: {
+      type: "button",
+      header: {
+        type: "text",
+        text: "DIGI AVES Real Estate"
+      },
+      body: {
+        text: "🏡 *DIGI AVES Real Estate Services*\n\nमहू, इंदौर, पीथमपुर, उज्जैन, खंडवा, खरगोन और धार में विश्वसनीय प्रॉपर्टी सलाहकार।\n\nकृपया अपनी पसंदीदा लोकेशन चुनें:"
+      },
+      footer: {
+        text: "DIGI AVES • Mhow, Indore (M.P.)"
+      },
+      action: {
+        buttons: [
+          {
+            type: "reply",
+            reply: {
+              id: "loc_mhow",
+              title: "Mhow Properties"
+            }
+          },
+          {
+            type: "reply",
+            reply: {
+              id: "loc_other",
+              title: "Other Locations"
+            }
+          }
+        ]
+      }
+    }
+  };
+  await callWhatsAppAPI(payload);
+}
+
+// 3. महू (Mhow) की पूरी उपलब्ध इन्वेंटरी
+async function sendMhowInventory(to) {
+  const inventoryText =
+    "🏡 *DIGI AVES Real Estate — Mhow Available Inventory*\n\n" +
+    "1️⃣ *Rukmani Vihar:* 14,000 sq ft @ ₹1,150/sq ft\n" +
+    "2️⃣ *Defence Enclave:* 15,000 sq ft @ ₹1,200/sq ft (7,500 sq ft each)\n" +
+    "3️⃣ *Main Road Signal Vihar:* 5,000 sq ft @ ₹4,500/sq ft\n" +
+    "4️⃣ *Berchha Road Raya Estate:* 7,500 sq ft × 2 @ ₹950/sq ft\n" +
+    "5️⃣ *Berchha Road:* 5,000 sq ft @ ₹1,200/sq ft\n" +
+    "6️⃣ *Sumeru Hills:* 4,800 sq ft @ ₹2,300/sq ft\n" +
+    "7️⃣ *Berchha Square:* 4,000 sq ft @ ₹2,700/sq ft\n" +
+    "8️⃣ *Gated Township Anvaya Valley:* 2400 / 3000 / 4000 sq ft @ ₹3,500/sq ft\n" +
+    "9️⃣ *Rau-Mandleshwar Highway Road Touch:* 10,000 sq ft @ ₹1,500/sq ft\n" +
+    "🔟 *Patalpani Road Touch:* 15,000 sq ft @ ₹1,100/sq ft\n" +
+    "1️⃣1️⃣ *Patalpani Raya Farms:* 4,500 sq ft @ ₹900/sq ft\n" +
+    "1️⃣2️⃣ *Berchha Road (Near Rudra Valley):* 42,000 sq ft (6,000 sq ft @ ₹600/sq ft)\n" +
+    "1️⃣3️⃣ *Near Berchha Resort:* 32,000 sq ft (6,000 sq ft each @ ₹800/sq ft)\n" +
+    "1️⃣4️⃣ *Raya Resort:* 3,600 sq ft @ ₹1,250/sq ft\n" +
+    "1️⃣5️⃣ *Silver Colony:* 5,000 / 3,000 sq ft @ ₹1,250/sq ft\n" +
+    "1️⃣6️⃣ *Rukmani Vihar:* 10,000 sq ft @ ₹1,400/sq ft\n" +
+    "1️⃣7️⃣ *Rukmani Vihar:* 4,000 sq ft @ ₹1,400/sq ft\n\n" +
+    "📞 *साइट विजिट एवं अधिक जानकारी के लिए संपर्क करें:*\n" +
+    "+91 8823882888 / +91 6296408605\n" +
+    "🌐 *वेबसाइट:* https://digiaves.in";
+
+  await sendTextMessage(to, inventoryText);
+}
+
+// 4. पीथमपुर, मांडलेश्वर, महेश्वर या अन्य लोकेशन के लिए संदेश
+async function sendOtherLocationMessage(to) {
+  const otherText =
+    "📍 *DIGI AVES Real Estate — Pithampur, Mandleshwar, Maheshwar & Indore*\n\n" +
+    "पीथमपुर, मांडलेश्वर, महेश्वर एवं अन्य लोकेशन की ताज़ा प्रॉपर्टी इन्वेंटरी, रेट और साइट विजिट के लिए कृपया सीधे हमारे नंबर पर संपर्क करें:\n\n" +
+    "📞 *कॉल / व्हाट्सएप:* +91 8823882888 / +91 6296408605\n" +
+    "🌐 *वेबसाइट:* https://digiaves.in";
+
+  await sendTextMessage(to, otherText);
+}
+
+// 5. swasthapyala.in से लाइव मेन्यू खींचकर भेजने का फंक्शन
 async function sendSwasthaPyalaLiveMenu(to) {
   let menuSummary = "";
 
@@ -167,7 +280,7 @@ async function sendSwasthaPyalaLiveMenu(to) {
           "🌿 *Swastha Pyala Cafe & Restaurant* में आपका स्वागत है!\n" +
           "शुद्ध, सेहतमंद, मिलेट्स और बिना रिफाइंड शुगर के आयुर्वेदिक स्वाद।\n" +
           menuSummary +
-          "\n📍 *पता:* रुद्राक्ष वर्मा कॉम्प्लेक्स, राऊ-मंडलेश्वर रोड (SH-1), गवली पलासिया, महू\n" +
+          "\n📍 *पता:* रुद्राक्ष वर्मा कॉम्प्लेक्स, राऊ-मंडलेश्वर रोड, गवली पलासिया, महू\n" +
           "🌐 *वेबसाइट:* www.swasthapyala.in\n\n" +
           "👇 *पूरा मेन्यू देखने और ऑनलाइन ऑर्डर करने के लिए नीचे क्लिक करें:*"
       },
