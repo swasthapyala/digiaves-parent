@@ -204,6 +204,9 @@
     .pos-detail-card ul { padding-left: 18px; font-size: 0.85rem; color: var(--slate); }
     .pos-detail-card li { margin-bottom: 6px; }
 
+    .pos-guide-panel { display: none; margin-top: 20px; background: #F0FDFA; border: 1.5px solid var(--teal); border-radius: 14px; padding: 20px; }
+    .pos-guide-panel.open { display: block; animation: fadeIn 0.25s ease; }
+
     /* Filter Bar */
     .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
     .f-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid #CBD5E1; background: #fff; color: var(--slate); font-weight: 700; cursor: pointer; font-size: 0.84rem; transition: 0.2s; }
@@ -333,7 +336,7 @@
       <a href="#platforms">Partner Portals</a>
       <a href="#about">About Us</a>
       <a href="#enquiry">Direct Desk</a>
-      <a href="./DigiApp%20Parent%20Software%20-%20guide.html">Our Software</a>
+      <a href="#digiaves-pos-guide-section" onclick="openPosGuideInDigitalTab(event)">Our Software</a>
       <a class="wa-nav" href="https://wa.me/917987011696?text=Hi" target="_blank" rel="noopener noreferrer">💬 24×7 WhatsApp API</a>
     </nav>
   </header>
@@ -453,7 +456,7 @@
         <span>→</span>
       </button>
       <button id="tab-btn-digital" class="tab-btn saffron" onclick="switchTab('digital', this)">
-        <div>💻 Digital, GST &amp; Banking<small>Taxation, Licenses &amp; Credit Cards</small></div>
+        <div>💻 Digital, GST &amp; Banking<small>Taxation, Licenses, POS &amp; Cards</small></div>
         <span>→</span>
       </button>
     </div>
@@ -630,7 +633,7 @@
       </div>
     </div>
 
-    <!-- TAB 3: DIGITAL SERVICES & BANKING CREDIT CARDS -->
+    <!-- TAB 3: DIGITAL SERVICES, POS SOFTWARE & BANKING CREDIT CARDS -->
     <div id="tab-digital" class="tab-panel">
       <div class="grid">
         <div class="card saffron">
@@ -660,26 +663,26 @@
         <div class="card saffron">
           <div>
             <span class="tag">SOFTWARE, POS &amp; WEB DEVELOPMENT</span>
-            <h3>Digi Aves Universal POS &amp; Web Solutions</h3>
-            <p>Desktop Point-of-Sale (POS) billing software for restaurants &amp; retail, business websites, and automated WhatsApp Cloud API integration.</p>
+            <h3>DigiApe Universal POS (Desktop &amp; LAN Edition)</h3>
+            <p>Desktop Point-of-Sale (POS) billing, KOT/KDS, loyalty/wallet &amp; LAN sync software for cafes, restaurants &amp; retail, plus business websites.</p>
           </div>
           <div class="price-row">
             <span class="price">7-Day Free Trial</span>
-            <a class="action-btn saffron" href="./DigiApp%20Parent%20Software%20-%20guide.html">Software Guide →</a>
+            <button class="action-btn saffron" type="button" onclick="togglePosGuidePanel(true)">Open User Guide ↓</button>
           </div>
         </div>
       </div>
 
-      <!-- Digi Aves Universal POS Details inside Digital Services -->
-      <div class="pos-digital-box">
+      <!-- DigiApe Universal POS Desktop & LAN Edition: Plans, Terms, Disclaimer & Download -->
+      <div class="pos-digital-box" id="digiaves-pos-guide-section">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:12px; border-bottom:1px solid #E2E8F0;">
           <div>
-            <span class="tag" style="margin-bottom:4px;">DIGI AVES UNIVERSAL POS • DESKTOP &amp; LAN EDITION</span>
-            <h3 style="font-family:'DM Serif Display',serif; font-size:1.45rem; color:var(--dark);">Plans, Terms &amp; Conditions &amp; Installation Disclaimer</h3>
+            <span class="tag" style="margin-bottom:4px;">DIGIAPE UNIVERSAL POS • DESKTOP &amp; LAN EDITION</span>
+            <h3 style="font-family:'DM Serif Display',serif; font-size:1.5rem; color:var(--dark);">Digi Aves Universal POS — Plans, Terms &amp; Installation Disclaimer</h3>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a class="action-btn green" href="https://github.com/<YOUR_GITHUB_USER>/digiaves-parent/releases/latest" target="_blank" rel="noopener noreferrer">⬇ Download POS Installer</a>
-            <a class="action-btn" href="./DigiApp%20Parent%20Software%20-%20guide.html">📖 User Guide &amp; Features</a>
+            <button class="action-btn" type="button" onclick="togglePosGuidePanel()">📖 User Guide &amp; Features</button>
           </div>
         </div>
 
@@ -687,7 +690,7 @@
           <div class="pos-detail-card">
             <h4>💼 Plans &amp; Licensing</h4>
             <ul>
-              <li><strong>7-Day Free Trial:</strong> Full core billing, KOT/KDS, and inventory access immediately after installation without a paid key.</li>
+              <li><strong>7-Day Free Trial:</strong> Full core billing, order/kitchen flow, and operational features active right after installation without a license key.</li>
               <li><strong>Commercial License (DGA-XXXX-XXXX):</strong> Machine-locked activation for single-counter or multi-terminal LAN setups.</li>
               <li><strong>Guided Onboarding:</strong> Setup, tax/print configuration, and backup assistance via Digi Aves Digital Services.</li>
             </ul>
@@ -696,9 +699,9 @@
           <div class="pos-detail-card">
             <h4>📜 Terms &amp; Conditions</h4>
             <ul>
-              <li>License keys are bound to the authorized machine ID and cannot be transferred without approval.</li>
-              <li>Users must maintain regular backups before running resets, OS updates, or migrations.</li>
-              <li>Unauthorized tampering with locked core rules/branding or redistribution is prohibited.</li>
+              <li>Commercial licenses are bound to the registered machine ID and cannot be transferred without authorization.</li>
+              <li>Users must maintain regular backups before resetting modules, formatting systems, or installing updates.</li>
+              <li>Tampering with protected system rules/branding or unauthorized distribution is prohibited.</li>
             </ul>
           </div>
 
@@ -706,9 +709,48 @@
             <h4>⚠️ Installation Disclaimer</h4>
             <ul>
               <li>Windows SmartScreen or macOS Gatekeeper may show a first-run prompt for local/custom installers—verify the official Digi Aves release before running.</li>
-              <li>Close active POS/server instances and back up data before installing new versions.</li>
-              <li>Statutory GST/tax compliance and billing accuracy remain the business operator's responsibility.</li>
+              <li>Close active POS/server instances and back up data before installing new builds (.exe / .dmg).</li>
+              <li>Statutory GST/tax compliance and final billing accuracy remain the business operator's responsibility.</li>
             </ul>
+          </div>
+        </div>
+
+        <!-- Built-In Complete User Guide (No 404 / "This page doesn't exist") -->
+        <div class="pos-guide-panel open" id="dgaPosUserGuidePanel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <h4 style="font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--teal-dark);">📘 Digi Aves Universal POS — How to Use, Unique Functions &amp; Data Security</h4>
+            <a href="./DigiApp%20Parent%20Software%20-%20guide.html" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; font-weight:700; color:var(--teal-dark);">Open Standalone Guide File ↗</a>
+          </div>
+
+          <div class="pos-digital-grid">
+            <div class="pos-detail-card">
+              <h4>1. How to Use (Step-by-Step)</h4>
+              <ul>
+                <li><strong>Install &amp; Start:</strong> Download the `.exe` or `.dmg` installer from Releases, install on your desktop/laptop, and begin with the 7-Day Free Trial.</li>
+                <li><strong>Business Setup:</strong> Open Business Settings, enter firm details, GST/FSSAI/UPI info, print format, and upload your logo.</li>
+                <li><strong>Billing &amp; Kitchen Flow:</strong> Select items, generate customer bills, and track orders across counter/kitchen views.</li>
+                <li><strong>Reports &amp; Backup:</strong> Check Daily Bill Book, Item-Wise Sales &amp; Profitability, and Loyalty/Wallet records, and export backups regularly.</li>
+              </ul>
+            </div>
+
+            <div class="pos-detail-card">
+              <h4>2. Unique Functions (Better Than Other POS Apps)</h4>
+              <ul>
+                <li><strong>Billing + Kitchen + Profit Analytics in One Place:</strong> Tracks counter billing, order flow, and item-wise margins without switching between separate tools.</li>
+                <li><strong>LAN Master Sync:</strong> Synchronizes live operational updates over local network across connected devices.</li>
+                <li><strong>Loyalty Points &amp; Digital Wallet:</strong> Manages customer visits, loyalty points, and prepaid wallet balances seamlessly.</li>
+                <li><strong>Adaptive Branding &amp; Compact Frozen-Header Views:</strong> Adapts to company logo colors and keeps top summary panels steady while data tables scroll cleanly.</li>
+              </ul>
+            </div>
+
+            <div class="pos-detail-card">
+              <h4>3. User-Friendly Design &amp; Data Security</h4>
+              <ul>
+                <li><strong>Fast Counter Usability:</strong> Clean layout, quick search, and focused views keep billing smooth during rush hours.</li>
+                <li><strong>Local-First Data Ownership:</strong> Core operational data and backup exports stay directly under your local machine/workspace control.</li>
+                <li><strong>Protected Settings &amp; Recovery:</strong> Business configuration is guarded against casual changes, while backup/restore helps prevent data loss.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -997,7 +1039,7 @@
         <a href="#ventures">Business Verticals</a>
         <a href="#platforms">Partner Portals</a>
         <a href="#about">About Us</a>
-        <a href="./DigiApp%20Parent%20Software%20-%20guide.html">Our Software</a>
+        <a href="#digiaves-pos-guide-section" onclick="openPosGuideInDigitalTab(event)">Our Software</a>
         <button onclick="openLegalModal('privacy')">Privacy Policy</button>
         <button onclick="openLegalModal('disclaimer')">Disclaimer</button>
         <a href="#enquiry">Contact Us</a>
@@ -1081,6 +1123,25 @@
       const btn = document.getElementById('tab-btn-' + tabName);
       if (btn) switchTab(tabName, btn);
       const sec = document.getElementById('ventures');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function togglePosGuidePanel(forceOpen) {
+      const panel = document.getElementById('dgaPosUserGuidePanel');
+      if (!panel) return;
+      if (forceOpen === true) {
+        panel.classList.add('open');
+      } else {
+        panel.classList.toggle('open');
+      }
+    }
+
+    function openPosGuideInDigitalTab(ev) {
+      if (ev) ev.preventDefault();
+      const digBtn = document.getElementById('tab-btn-digital');
+      if (digBtn) switchTab('digital', digBtn);
+      togglePosGuidePanel(true);
+      const sec = document.getElementById('digiaves-pos-guide-section');
       if (sec) sec.scrollIntoView({ behavior: 'smooth' });
     }
 
