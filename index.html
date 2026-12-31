@@ -1208,40 +1208,75 @@
         totalAmt += sub;
         return `${idx + 1}. ${name} x ${info.qty} = ₹${sub}`;
       }).join('%0A');
+      fetch('/api/webhook', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    source: 'digiaves.in',
+    lead_type: 'website_form',
+    name: 'Cafe Cart Customer',
+    vertical: 'swastha_pyala',
+    requirement: `Order Total ₹${totalAmt}: ` + entries.map(([n, i]) => `${n} x${i.qty}`).join(', '),
+    page_url: window.location.href
+  }),
+  keepalive: true
+}).catch(() => {});
       window.open(`https://wa.me/918823882888?text=🌿%20*Swastha%20Pyala%20Online%20Order*%0A%0A${lines}%0A%0A*Grand%20Total:%20₹${totalAmt}*%0A%0APlease%20confirm%20my%20order.`, '_blank');
     }
 
     /* === ENHANCED DIRECT DESK WHATSAPP SUBMISSION === */
-    function sendEnquiry() {
-      const name = document.getElementById('cust-name').value.trim();
-      const phone = document.getElementById('cust-phone').value.trim();
-      const email = document.getElementById('cust-email').value.trim() || 'Not provided';
-      const profession = document.getElementById('cust-profession').value;
-      const srv = document.getElementById('cust-service').value;
-      const msg = document.getElementById('cust-msg').value.trim();
+   async function sendEnquiry() {
+  const name = document.getElementById('cust-name').value.trim();
+  const phone = document.getElementById('cust-phone').value.trim();
+  const email = document.getElementById('cust-email').value.trim() || 'Not provided';
+  const profession = document.getElementById('cust-profession').value;
+  const srv = document.getElementById('cust-service').value;
+  const msg = document.getElementById('cust-msg').value.trim();
 
-      if (!name || !phone || !msg) {
-        alert('Please enter your Full Name, Mobile Number, and Requirement before sending.');
-        return;
-      }
+  if (!name || !phone || !msg) {
+    alert('Please enter your Full Name, Mobile Number, and Requirement before sending.');
+    return;
+  }
 
-      const num = srv.includes('Digital') ? '919707050090' : '918823882888';
-      const text =
-        `*New Website Inquiry — Digi Aves™*%0A%0A` +
-        `*Full Name:* ${encodeURIComponent(name)}%0A` +
-        `*Mobile:* ${encodeURIComponent(phone)}%0A` +
-        `*Email:* ${encodeURIComponent(email)}%0A` +
-        `*Profession:* ${encodeURIComponent(profession)}%0A` +
-        `*Service:* ${encodeURIComponent(srv)}%0A` +
-        `*Requirement:* ${encodeURIComponent(msg)}`;
+  const vertical = srv.includes('Real Estate')
+    ? 'real_estate'
+    : srv.includes('Cafe')
+    ? 'swastha_pyala'
+    : 'digital_services';
 
-      window.open(`https://wa.me/${num}?text=${text}`, '_blank');
-    }
+  const leadPayload = {
+    source: 'digiaves.in',
+    lead_type: 'website_form',
+    name,
+    phone,
+    email: email === 'Not provided' ? '' : email,
+    address: 'Mhow, Indore (M.P.)',
+    vertical,
+    requirement: `[${profession}] ${srv} — ${msg}`,
+    page_url: window.location.href
+  };
 
-    function toggleWaPopup() {
-      const p = document.getElementById('wa-popup');
-      p.style.display = (p.style.display === 'block') ? 'none' : 'block';
-    }
+  try {
+    await fetch('/api/webhook', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(leadPayload),
+      keepalive: true
+    });
+  } catch (_) {}
+
+  const num = srv.includes('Digital') ? '919707050090' : '918823882888';
+  const text =
+    `*New Website Inquiry — Digi Aves™*%0A%0A` +
+    `*Full Name:* ${encodeURIComponent(name)}%0A` +
+    `*Mobile:* ${encodeURIComponent(phone)}%0A` +
+    `*Email:* ${encodeURIComponent(email)}%0A` +
+    `*Profession:* ${encodeURIComponent(profession)}%0A` +
+    `*Service:* ${encodeURIComponent(srv)}%0A` +
+    `*Requirement:* ${encodeURIComponent(msg)}`;
+
+  window.open(`https://wa.me/${num}?text=${text}`, '_blank', 'noopener,noreferrer');
+}
 
     /* === PRIVACY POLICY & DISCLAIMER MODAL === */
     function openLegalModal(type) {
