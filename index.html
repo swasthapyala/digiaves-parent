@@ -1208,19 +1208,20 @@
         totalAmt += sub;
         return `${idx + 1}. ${name} x ${info.qty} = ₹${sub}`;
       }).join('%0A');
-     fetch('https://format-airports-logos-earn.trycloudflare.com/api/leads/webhook', 
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    source: 'digiaves.in',
-    lead_type: 'website_form',
-    name: 'Cafe Cart Customer',
-    vertical: 'swastha_pyala',
-    requirement: `Order Total ₹${totalAmt}: ` + entries.map(([n, i]) => `${n} x${i.qty}`).join(', '),
-    page_url: window.location.href
-  }),
-  keepalive: true
-}).catch(() => {});
+           fetch('https://format-airports-logos-earn.trycloudflare.com/api/leads/webhook', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source: 'digiaves.in',
+          lead_type: 'website_form',
+          name: 'Cafe Cart Customer',
+          vertical: 'swastha_pyala',
+          requirement: `Order Total ₹${totalAmt}: ` + entries.map(([n, i]) => `${n} x${i.qty}`).join(', '),
+          page_url: window.location.href
+        }),
+        keepalive: true
+      }).catch(() => {});
+
       window.open(`https://wa.me/918823882888?text=🌿%20*Swastha%20Pyala%20Online%20Order*%0A%0A${lines}%0A%0A*Grand%20Total:%20₹${totalAmt}*%0A%0APlease%20confirm%20my%20order.`, '_blank');
     }
 
