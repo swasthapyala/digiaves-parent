@@ -1,7 +1,11 @@
-// api/webhook.js (For digiaves.in + swasthapyala.in)
+// api/webhook.js (For digiaves.in + swasthapyala.in + DigiAves Group CRMS)
 const VERIFY_TOKEN = "digiaves_secure_token_2026";
 const WHATSAPP_TOKEN = process.env.WHATSAPP_ACCESS_TOKEN;
 const PHONE_NUMBER_ID = process.env.WHATSAPP_PHONE_NUMBER_ID;
+
+// नए CRMS वेरिएबल्स (Environment Variables में सेट करें)
+const CRMS_WEBHOOK_URL = process.env.CRMS_WEBHOOK_URL || "";
+const DGA_WEBHOOK_SECRET = process.env.DGA_WEBHOOK_SECRET || "";
 
 // Meta में अप्रूव किए गए टेम्पलेट का नाम और हेडर इमेज URL
 const DEFAULT_TEMPLATE_NAME = "call_followup_digiaves";
@@ -10,6 +14,16 @@ const TEMPLATE_HEADER_IMAGE_URL = "https://digiaves.in/wp-content/uploads/2026/0
 const processedMessageIds = new Set();
 
 export default async function handler(req, res) {
+  // CORS Headers (वेबसाइट फ़ॉर्म से सीधा POST आने के लिए)
+  const origin = req.headers.origin || "https://digiaves.in";
+  res.setHeader("Access-Control-Allow-Origin", origin);
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, x-dga-webhook-secret");
+
+  if (req.method === "OPTIONS") {
+    return res.status(204).end();
+  }
+
   // 1A. Call-to-WhatsApp Auto Follow-up (With Image Header Support)
   if (req.method === "GET" && req.query.call_from) {
     const secret = req.query.secret;
@@ -47,6 +61,16 @@ export default async function handler(req, res) {
       }
     }
 
+    // कॉल फ़ॉलो-अप को भी CRMS में लीड के रूप में भेजें
+    await forwardLeadToCRMS({
+      phone: rawPhone.slice(-10),
+      name: "Missed/Direct Call",
+      vertical: "general",
+      requirement: `Auto Call Follow-up (${templateName})`,
+      source: "call_followup",
+      page_url: "https://digiaves.in"
+    });
+
     return res.status(200).json({
       to: rawPhone,
       template_used: templateName,
@@ -67,10 +91,39 @@ export default async function handler(req, res) {
     return res.status(403).send("Forbidden");
   }
 
-  // 2. Incoming WhatsApp Messages (POST Request)
+  // 2. POST Requests (Website Lead Form OR Meta WhatsApp Messages)
   if (req.method === "POST") {
-    const body = req.body;
+    const body = req.body || {};
 
+    // 2A. Website Form Lead Submission (digiaves.in -> CRMS)
+    if (body.source === "digiaves.in" || body.lead_type === "website_form" || (!body.object && (body.phone || body.email || body.name))) {
+      try {
+        const leadPayload = {
+          name: String(body.name || "").trim(),
+          phone: String(body.phone || body.mobile || "").replace(/\D/g, "").slice(-10),
+          email: String(body.email || "").trim().toLowerCase(),
+          address: String(body.address || body.city || "").trim(),
+          vertical: String(body.vertical || "general").trim(),
+          requirement: String(body.requirement || body.message || "").trim(),
+          page_url: String(body.page_url || "").trim(),
+          utm_source: String(body.utm_source || "").trim(),
+          utm_campaign: String(body.utm_campaign || "").trim(),
+          source: String(body.source || "digiaves.in").trim()
+        };
+
+        if (!leadPayload.name && !leadPayload.phone && !leadPayload.email) {
+          return res.status(400).json({ ok: false, error: "MISSING_LEAD_CONTACT" });
+        }
+
+        const forwarded = await forwardLeadToCRMS(leadPayload);
+        return res.status(200).json({ ok: true, forwarded, lead: leadPayload });
+      } catch (err) {
+        console.error("Website Lead Error:", err);
+        return res.status(500).json({ ok: false, error: err.message });
+      }
+    }
+
+    // 2B. Incoming WhatsApp Messages (Meta Webhook)
     if (body.object === "whatsapp_business_account") {
       try {
         const value = body.entry?.[0]?.changes?.[0]?.value;
@@ -96,9 +149,25 @@ export default async function handler(req, res) {
 
         const from = message.from;
         const msgType = message.type;
+        const contactName = value?.contacts?.[0]?.profile?.name || "WhatsApp User";
 
         if (msgType === "text") {
-          const text = message.text.body.toLowerCase().trim();
+          const rawText = message.text.body.trim();
+          const text = rawText.toLowerCase();
+
+          // WhatsApp इनकमिंग मैसेज को भी CRMS में लीड के रूप में भेजें
+          await forwardLeadToCRMS({
+            name: contactName,
+            phone: String(from).slice(-10),
+            vertical: /mhow|plot|land|farm|pithampur|indore|property/.test(text)
+              ? "real_estate"
+              : /gst|itr|tax|gumasta|fssai|msme|digital/.test(text)
+              ? "digital_services"
+              : "general",
+            requirement: rawText,
+            source: "whatsapp_bot",
+            page_url: "https://wa.me/" + from
+          });
 
           if (text === "menu" || text === "swastha pyala" || text === "cafe menu") {
             await sendSwasthaPyalaLiveMenu(from);
@@ -155,6 +224,25 @@ export default async function handler(req, res) {
       }
     }
     return res.status(404).send("Not Found");
+  }
+}
+
+// Helper: CRMS में लीड फ़ॉरवर्ड करने का फ़ंक्शन
+async function forwardLeadToCRMS(payload) {
+  if (!CRMS_WEBHOOK_URL) return false;
+  try {
+    const r = await fetch(CRMS_WEBHOOK_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(DGA_WEBHOOK_SECRET ? { "x-dga-webhook-secret": DGA_WEBHOOK_SECRET } : {})
+      },
+      body: JSON.stringify(payload)
+    });
+    return r.ok;
+  } catch (e) {
+    console.error("CRMS Forward Error:", e.message);
+    return false;
   }
 }
 
