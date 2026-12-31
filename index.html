@@ -1275,10 +1275,14 @@
     `*Profession:* ${encodeURIComponent(profession)}%0A` +
     `*Service:* ${encodeURIComponent(srv)}%0A` +
     `*Requirement:* ${encodeURIComponent(msg)}`;
-
   window.open(`https://wa.me/${num}?text=${text}`, '_blank', 'noopener,noreferrer');
-}
-
+      ['cust-name', 'cust-phone', 'cust-email', 'cust-msg'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const profEl = document.getElementById('cust-profession');
+      if (profEl) profEl.selectedIndex = 0;
+     }
     /* === PRIVACY POLICY & DISCLAIMER MODAL === */
     function openLegalModal(type) {
       const modal = document.getElementById('legal-modal');
