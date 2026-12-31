@@ -602,16 +602,15 @@
         </div>
       </div>
 
-      <!-- Live CRMS Order Cart -->
+      <!-- Live WhatsApp Order Bar -->
       <div class="cart-box">
-        <div style="flex:1; min-width:240px;">
-          <h4 style="font-family:'DM Serif Display',serif; font-size:1.3rem;">🛒 Live CRMS Order Cart</h4>
+        <div>
+          <h4 style="font-family:'DM Serif Display',serif; font-size:1.3rem;">🛒 Live WhatsApp Order Cart</h4>
           <p id="cart-summary" style="font-size:0.94rem; margin-top:4px; color:var(--slate);">Your cart is empty — use the <strong>+</strong> buttons above to add individual items.</p>
-          <div id="cart-status" class="crms-status" role="status" aria-live="polite"></div>
         </div>
         <div style="display:flex; gap:10px;">
           <button class="btn btn-beige" onclick="clearCart()">Clear Cart</button>
-          <button class="btn btn-saffron" id="cart-submit-btn" onclick="checkoutDirectCRMS()">Send Order to CRMS →</button>
+          <button class="btn btn-saffron" onclick="checkoutWhatsApp()">Send Order on WhatsApp →</button>
         </div>
       </div>
     </div>
@@ -699,11 +698,11 @@
           </div>
         </div>
 
-        <!-- Built-In Complete User Guide -->
+        <!-- Built-In Complete User Guide (No 404 / "This page doesn't exist") -->
         <div class="pos-guide-panel open" id="dgaPosUserGuidePanel">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
             <h4 style="font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--teal-dark);">📘 Digi Aves Universal POS — How to Use, Unique Functions &amp; Data Security</h4>
-            <a href="https://digiaves.in/software-guide.html" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; font-weight:700; color:var(--teal-dark);">Open Standalone Guide File ↗</a>
+           <a href="https://digiaves.in/software-guide.html" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; font-weight:700; color:var(--teal-dark);">Open Standalone Guide File ↗</a>
           </div>
 
           <div class="pos-digital-grid">
@@ -747,6 +746,7 @@
         </div>
 
         <div class="grid">
+          <!-- HDFC Swiggy Orange Card -->
           <div class="card saffron">
             <div>
               <span class="tag">HDFC SWIGGY ORANGE CARD</span>
@@ -759,6 +759,7 @@
             </div>
           </div>
 
+          <!-- ICICI Bank Credit Card -->
           <div class="card">
             <div>
               <span class="tag">ZERO JOINING FEE OFFERS</span>
@@ -771,6 +772,7 @@
             </div>
           </div>
 
+          <!-- SBI Credit Card -->
           <div class="card green">
             <div>
               <span class="tag">SHOPPING &amp; FUEL REWARDS</span>
@@ -853,10 +855,11 @@
     </div>
   </section>
 
-  <!-- 3. ABOUT US -->
+  <!-- 3. ABOUT US (PLACED DIRECTLY ABOVE DIRECT DESK) -->
   <section class="about-section" id="about">
     <div class="about-bg-watermark" aria-hidden="true"></div>
     <div class="about-inner">
+      <!-- Founder Card -->
       <div class="founder-card">
         <div class="founder-photo-wrap">
           <img src="/photo.png" onerror="this.onerror=null; this.src='/spstomarimage.jpg';" alt="SPS Tomar - Founder & Managing Director, Digi Aves Group of Services" />
@@ -874,6 +877,7 @@
         </div>
       </div>
 
+      <!-- Ventures, Qualities, Specialties & Consultations -->
       <div>
         <span class="sec-tag">ABOUT DIGI AVES GROUP OF SERVICES</span>
         <h2 style="font-family:'DM Serif Display',serif; font-size:2.1rem; color:var(--dark); line-height:1.2; margin-bottom:12px;">
@@ -905,7 +909,7 @@
     </div>
   </section>
 
-  <!-- 4. DIRECT DESK / CONTACT US (DIRECT CRMS SYNC — NO WHATSAPP AUTO-REDIRECT) -->
+  <!-- 4. DIRECT DESK / CONTACT US -->
   <section class="container" id="enquiry">
     <div class="contact-grid">
       <div>
@@ -927,12 +931,13 @@
           <div style="font-size:0.84rem; color:var(--slate); margin-top:4px;">🌐 <strong>digiaves.in</strong> &nbsp;|&nbsp; <strong>swasthapyala.in</strong></div>
         </div>
 
+        <!-- 24x7 Automated WhatsApp API Helpdesk Highlight -->
         <div class="api-highlight-box">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <div>
               <span style="font-size:0.74rem; font-weight:800; color:var(--green); text-transform:uppercase; letter-spacing:0.6px;">🤖 24×7 Automated WhatsApp API Helpdesk</span>
               <div style="font-size:1.1rem; font-weight:800; color:var(--dark); margin-top:2px;">+91 7987011696</div>
-              <p style="font-size:0.82rem; color:var(--slate); margin-top:2px;">Send <strong>"Hi"</strong> on WhatsApp anytime for optional 24×7 automated assistance.</p>
+              <p style="font-size:0.82rem; color:var(--slate); margin-top:2px;">Send <strong>"Hi"</strong> on WhatsApp anytime for instant 24×7 automated assistance, property catalog, cafe menu &amp; digital services.</p>
             </div>
             <a href="https://wa.me/917987011696?text=Hi" target="_blank" rel="noopener noreferrer" class="action-btn green">Say "Hi" (24×7 Help) →</a>
           </div>
@@ -940,54 +945,53 @@
       </div>
 
       <div>
-        <h3 style="font-family:'DM Serif Display',serif; font-size:1.55rem; margin-bottom:14px; color:var(--teal);">Send Lead Directly to CRMS</h3>
-        <form id="crms-enquiry-form" onsubmit="sendEnquiry(event)">
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="cust-name">Full Name *</label>
-              <input type="text" id="cust-name" placeholder="Enter your full name" required />
-            </div>
-            <div class="form-group">
-              <label for="cust-phone">Mobile Number *</label>
-              <input type="tel" id="cust-phone" placeholder="e.g. +91 9876543210" required />
-            </div>
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="cust-email">Email ID</label>
-              <input type="email" id="cust-email" placeholder="you@example.com" />
-            </div>
-            <div class="form-group">
-              <label for="cust-profession">Profession *</label>
-              <select id="cust-profession">
-                <option value="Service / Salaried">Service / Salaried Professional</option>
-                <option value="Business / Self-Employed">Business / Self-Employed</option>
-                <option value="Farmer / Agriculturist">Farmer / Agriculturist</option>
-                <option value="Investor / NRI">Investor / NRI</option>
-                <option value="Defence / Veteran">Defence Personnel / Veteran</option>
-                <option value="Student / Other">Student / Other</option>
-              </select>
-            </div>
-          </div>
-
+        <h3 style="font-family:'DM Serif Display',serif; font-size:1.55rem; margin-bottom:14px; color:var(--teal);">Send Instant WhatsApp Request</h3>
+        
+        <div class="form-row-2">
           <div class="form-group">
-            <label for="cust-service">Select Service Vertical *</label>
-            <select id="cust-service">
-              <option value="Digi Aves Real Estate (Plot / Land / Farmhouse)">🏡 Digi Aves Real Estate (Plot / Land / Farmhouse)</option>
-              <option value="Swastha Pyala Cafe (Food Order / Catering)">🌿 Swastha Pyala Cafe (Food Order / Catering)</option>
-              <option value="Digi Aves Digital Services (GST / ITR / FSSAI / Banking)">💻 Digi Aves Digital Services (GST / ITR / FSSAI / Credit Card)</option>
+            <label for="cust-name">Full Name *</label>
+            <input type="text" id="cust-name" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="cust-phone">Mobile Number *</label>
+            <input type="tel" id="cust-phone" placeholder="e.g. +91 9876543210" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="cust-email">Email ID</label>
+            <input type="email" id="cust-email" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="cust-profession">Profession *</label>
+            <select id="cust-profession">
+              <option value="Service / Salaried">Service / Salaried Professional</option>
+              <option value="Business / Self-Employed">Business / Self-Employed</option>
+              <option value="Farmer / Agriculturist">Farmer / Agriculturist</option>
+              <option value="Investor / NRI">Investor / NRI</option>
+              <option value="Defence / Veteran">Defence Personnel / Veteran</option>
+              <option value="Student / Other">Student / Other</option>
             </select>
           </div>
+        </div>
 
-          <div class="form-group">
-            <label for="cust-msg">Your Requirement *</label>
-            <textarea id="cust-msg" rows="3" placeholder="Describe your requirement (e.g., Residential plot in Mhow, GST registration, or Cafe catering)" required></textarea>
-          </div>
+        <div class="form-group">
+          <label for="cust-service">Select Service Vertical *</label>
+          <select id="cust-service">
+            <option value="Digi Aves Real Estate (Plot / Land / Farmhouse)">🏡 Digi Aves Real Estate (Plot / Land / Farmhouse)</option>
+            <option value="Swastha Pyala Cafe (Food Order / Catering)">🌿 Swastha Pyala Cafe (Food Order / Catering)</option>
+            <option value="Digi Aves Digital Services (GST / ITR / FSSAI / Banking)">💻 Digi Aves Digital Services (GST / ITR / FSSAI / Credit Card)</option>
+          </select>
+        </div>
 
-          <button type="submit" id="crms-submit-btn" class="btn btn-saffron" style="width:100%; justify-content:center;">Submit Directly to CRMS →</button>
-          <div id="enquiry-status" class="crms-status" role="status" aria-live="polite"></div>
-        </form>
+        <div class="form-group">
+          <label for="cust-msg">Your Requirement *</label>
+          <textarea id="cust-msg" rows="3" placeholder="Describe your requirement (e.g., Residential plot in Mhow, GST registration, or Cafe catering)"></textarea>
+        </div>
+
+        <button class="btn btn-saffron" style="width:100%; justify-content:center;" onclick="sendEnquiry()">Send Instant WhatsApp Request →</button>
+        <div id="enquiry-status" class="crms-status" role="status" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -1009,7 +1013,7 @@
     <button class="wa-float-btn" onclick="toggleWaPopup()">💬 WhatsApp Online (24×7)</button>
   </div>
 
-  <!-- Executive White Footer -->
+  <!-- Executive White Footer with Exact Clean Sequence -->
   <footer>
     <div class="footer-top">
       <div class="footer-logo">
@@ -1045,12 +1049,17 @@
   </div>
 
   <script>
+    /**
+     * 🔧 MONETIZATION AFFILIATE LINKS CONFIG
+     */
     const AFFILIATE_LINKS = {
       zomato: "https://www.zomato.com/indore/swastha-pyala-cafe-restaurant-mhow",
       swiggy: "https://www.swiggy.com/search?query=Swastha+Pyala",
       acres99: "https://www.99acres.com/search/property/buy/mhow-indore?keyword=DigiAves",
       olx: "https://www.olx.in/items/q-DigiAves"
     };
+
+    const DIGIAVES_QUEUE_KEY = "digiaves_pending_leads_v1";
 
     function getWebhookUrl() {
       if (window.DIGIAVES_CRMS_WEBHOOK_URL) return String(window.DIGIAVES_CRMS_WEBHOOK_URL).trim();
@@ -1062,12 +1071,52 @@
       return meta && meta.content ? meta.content.trim() : "";
     }
 
+    function readPendingLeads() {
+      try {
+        return JSON.parse(localStorage.getItem(DIGIAVES_QUEUE_KEY) || "[]");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function savePendingLead(payload) {
+      const list = readPendingLeads();
+      list.push({ ...payload, queuedAt: new Date().toISOString() });
+      localStorage.setItem(DIGIAVES_QUEUE_KEY, JSON.stringify(list));
+    }
+
+    async function flushPendingLeads() {
+      const webhookUrl = getWebhookUrl();
+      if (!webhookUrl) return;
+      const list = readPendingLeads();
+      if (!list.length) return;
+
+      const remaining = [];
+      for (const item of list) {
+        try {
+          const res = await fetch(webhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(item)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.ok === false) remaining.push(item);
+        } catch (_) {
+          remaining.push(item);
+        }
+      }
+      localStorage.setItem(DIGIAVES_QUEUE_KEY, JSON.stringify(remaining));
+    }
+
+    window.addEventListener("online", flushPendingLeads);
+
     document.addEventListener("DOMContentLoaded", () => {
       if (document.getElementById("link-zomato")) document.getElementById("link-zomato").href = AFFILIATE_LINKS.zomato;
       if (document.getElementById("link-zomato-card")) document.getElementById("link-zomato-card").href = AFFILIATE_LINKS.zomato;
       if (document.getElementById("link-swiggy")) document.getElementById("link-swiggy").href = AFFILIATE_LINKS.swiggy;
       if (document.getElementById("link-99acres")) document.getElementById("link-99acres").href = AFFILIATE_LINKS.acres99;
       if (document.getElementById("link-olx")) document.getElementById("link-olx").href = AFFILIATE_LINKS.olx;
+      flushPendingLeads();
     });
 
     /* === HERO CAROUSEL LOGIC === */
@@ -1116,8 +1165,11 @@
     function togglePosGuidePanel(forceOpen) {
       const panel = document.getElementById('dgaPosUserGuidePanel');
       if (!panel) return;
-      if (forceOpen === true) panel.classList.add('open');
-      else panel.classList.toggle('open');
+      if (forceOpen === true) {
+        panel.classList.add('open');
+      } else {
+        panel.classList.toggle('open');
+      }
     }
 
     function openPosGuideInDigitalTab(ev) {
@@ -1145,7 +1197,7 @@
       });
     }
 
-    /* === ITEMIZED CAFE CART (DIRECT TO CRMS — NO WHATSAPP REDIRECT) === */
+    /* === ITEMIZED CAFE CART WITH INDIVIDUAL QUANTITIES === */
     const cafeCart = {};
     function updateItemQty(itemName, price, delta) {
       if (!cafeCart[itemName]) cafeCart[itemName] = { price: price, qty: 0 };
@@ -1182,94 +1234,48 @@
       renderCartSummary();
     }
 
-    async function checkoutDirectCRMS() {
+    function checkoutWhatsApp() {
       const entries = Object.entries(cafeCart);
-      const statusEl = document.getElementById('cart-status');
-      const btnEl = document.getElementById('cart-submit-btn');
-      const webhookUrl = getWebhookUrl();
-
-      if (!entries.length) {
-        statusEl.className = 'crms-status err';
-        statusEl.textContent = 'Please add at least one item from the Swastha Pyala menu first.';
-        return;
-      }
-      if (!webhookUrl) {
-        statusEl.className = 'crms-status err';
-        statusEl.textContent = 'CRMS webhook URL is not configured.';
-        return;
-      }
-
+      if (!entries.length) { alert('Please add at least one item from the Swastha Pyala menu first.'); return; }
       let totalAmt = 0;
-      const summaryText = entries.map(([name, info]) => {
+      const lines = entries.map(([name, info], idx) => {
         const sub = info.price * info.qty;
         totalAmt += sub;
-        return `${name} x${info.qty} (₹${sub})`;
-      }).join(', ');
-
-      btnEl.disabled = true;
-      btnEl.textContent = 'Sending to CRMS...';
-      statusEl.className = 'crms-status';
-
-      try {
-        const res = await fetch(webhookUrl, {
+        return `${idx + 1}. ${name} x ${info.qty} = ₹${sub}`;
+      }).join('%0A');
+      const webhookUrl = getWebhookUrl();
+      if (webhookUrl) {
+        fetch(webhookUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             source: 'digiaves.in',
-            lead_type: 'cafe_order',
+            lead_type: 'website_form',
             name: 'Cafe Cart Customer',
-            phone: '',
-            email: '',
-            address: 'Mhow, Indore (M.P.)',
             vertical: 'swastha_pyala',
-            requirement: `Order Total ₹${totalAmt}: ${summaryText}`,
+            requirement: `Order Total ₹${totalAmt}: ` + entries.map(([n, i]) => `${n} x${i.qty}`).join(', '),
             page_url: window.location.href
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.ok === false) throw new Error(data.error || `HTTP ${res.status}`);
-
-        statusEl.className = 'crms-status ok';
-        statusEl.textContent = `Order recorded directly in CRMS (ID: ${data.id || 'SAVED'}).`;
-        clearCart();
-      } catch (err) {
-        statusEl.className = 'crms-status err';
-        statusEl.textContent = `Could not sync order to CRMS (${err.message || 'Network Error'}).`;
-      } finally {
-        btnEl.disabled = false;
-        btnEl.textContent = 'Send Order to CRMS →';
+          }),
+          keepalive: true
+        }).catch(() => {});
       }
+
+      window.open(`https://wa.me/918823882888?text=🌿%20*Swastha%20Pyala%20Online%20Order*%0A%0A${lines}%0A%0A*Grand%20Total:%20₹${totalAmt}*%0A%0APlease%20confirm%20my%20order.`, '_blank');
     }
 
-    /* === DIRECT DESK CRMS SUBMISSION (NO WHATSAPP AUTO-REDIRECT) === */
-    async function sendEnquiry(e) {
-      if (e && e.preventDefault) e.preventDefault();
-
-      const nameEl = document.getElementById('cust-name');
-      const phoneEl = document.getElementById('cust-phone');
-      const emailEl = document.getElementById('cust-email');
-      const profEl = document.getElementById('cust-profession');
-      const srvEl = document.getElementById('cust-service');
-      const msgEl = document.getElementById('cust-msg');
+    /* === ENHANCED DIRECT DESK SUBMISSION WITH OFFLINE QUEUE === */
+    async function sendEnquiry() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const email = document.getElementById('cust-email').value.trim() || 'Not provided';
+      const profession = document.getElementById('cust-profession').value;
+      const srv = document.getElementById('cust-service').value;
+      const msg = document.getElementById('cust-msg').value.trim();
       const statusEl = document.getElementById('enquiry-status');
-      const btnEl = document.getElementById('crms-submit-btn');
-
-      const name = nameEl.value.trim();
-      const phone = phoneEl.value.trim();
-      const email = emailEl.value.trim();
-      const profession = profEl.value;
-      const srv = srvEl.value;
-      const msg = msgEl.value.trim();
       const webhookUrl = getWebhookUrl();
 
       if (!name || !phone || !msg) {
-        statusEl.className = 'crms-status err';
-        statusEl.textContent = 'Please enter your Full Name, Mobile Number, and Requirement.';
-        return;
-      }
-      if (!webhookUrl) {
-        statusEl.className = 'crms-status err';
-        statusEl.textContent = 'CRMS webhook URL is not configured.';
+        alert('Please enter your Full Name, Mobile Number, and Requirement before sending.');
         return;
       }
 
@@ -1279,48 +1285,62 @@
         ? 'swastha_pyala'
         : 'digital_services';
 
-      btnEl.disabled = true;
-      btnEl.textContent = 'Sending to CRMS...';
-      statusEl.className = 'crms-status';
+      const leadPayload = {
+        source: 'digiaves.in',
+        lead_type: 'website_form',
+        name,
+        phone,
+        email: email === 'Not provided' ? '' : email,
+        address: 'Mhow, Indore (M.P.)',
+        vertical,
+        requirement: `[${profession}] ${srv} — ${msg}`,
+        page_url: window.location.href
+      };
 
-      try {
-        const res = await fetch(webhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            source: 'digiaves.in',
-            lead_type: 'website_form',
-            name,
-            phone,
-            email,
-            address: 'Mhow, Indore (M.P.)',
-            vertical,
-            requirement: `[${profession}] ${srv} — ${msg}`,
-            page_url: window.location.href
-          })
-        });
-
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.ok === false) {
-          throw new Error(data.error || `HTTP ${res.status}`);
+      let synced = false;
+      if (webhookUrl) {
+        try {
+          const res = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(leadPayload),
+            keepalive: true
+          });
+          const data = await res.json().catch(() => ({}));
+          synced = res.ok && data.ok !== false;
+        } catch (_) {
+          synced = false;
         }
-
-        statusEl.className = 'crms-status ok';
-        statusEl.textContent = `Lead saved directly in CRMS (ID: ${data.id || 'SAVED'}). No WhatsApp redirect was triggered.`;
-
-        // Reset form fields
-        nameEl.value = '';
-        phoneEl.value = '';
-        emailEl.value = '';
-        msgEl.value = '';
-        profEl.selectedIndex = 0;
-      } catch (err) {
-        statusEl.className = 'crms-status err';
-        statusEl.textContent = `Could not reach CRMS (${err.message || 'Network Error'}). Check Cloudflare Tunnel & CRMS.`;
-      } finally {
-        btnEl.disabled = false;
-        btnEl.textContent = 'Submit Directly to CRMS →';
       }
+
+      if (!synced) {
+        savePendingLead(leadPayload);
+        if (statusEl) {
+          statusEl.className = 'crms-status ok';
+          statusEl.textContent = 'CRMS/Tunnel अभी ऑफ़लाइन है — लीड इस ब्राउज़र में सुरक्षित रख ली गई है, कनेक्शन आते ही ऑटो-सिंक होगी।';
+        }
+      } else if (statusEl) {
+        statusEl.className = 'crms-status ok';
+        statusEl.textContent = 'लीड CRMS में दर्ज हो गई है।';
+      }
+
+      const num = srv.includes('Digital') ? '919707050090' : '918823882888';
+      const text =
+        `*New Website Inquiry — Digi Aves™*%0A%0A` +
+        `*Full Name:* ${encodeURIComponent(name)}%0A` +
+        `*Mobile:* ${encodeURIComponent(phone)}%0A` +
+        `*Email:* ${encodeURIComponent(email)}%0A` +
+        `*Profession:* ${encodeURIComponent(profession)}%0A` +
+        `*Service:* ${encodeURIComponent(srv)}%0A` +
+        `*Requirement:* ${encodeURIComponent(msg)}`;
+      window.open(`https://wa.me/${num}?text=${text}`, '_blank', 'noopener,noreferrer');
+
+      ['cust-name', 'cust-phone', 'cust-email', 'cust-msg'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const profEl = document.getElementById('cust-profession');
+      if (profEl) profEl.selectedIndex = 0;
     }
 
     function toggleWaPopup() {
@@ -1340,7 +1360,7 @@
           <p><strong>Effective Date:</strong> January 2026 | <strong>Website:</strong> https://digiaves.in</p>
           <p>Digi Aves Group of Services ("Digi Aves™", operated by SPS Tomar, Mhow, Indore, M.P.) respects your privacy and is committed to protecting personal information shared by visitors and clients.</p>
           <ul>
-            <li><strong>Information We Collect:</strong> When you submit an inquiry, we receive your name, phone number, email, profession, and service requirement voluntarily shared by you.</li>
+            <li><strong>Information We Collect:</strong> When you submit an inquiry or place an order via WhatsApp, we receive your name, phone number, email, profession, and service requirement voluntarily shared by you.</li>
             <li><strong>How We Use Information:</strong> Your details are used solely to respond to real estate inquiries, process Swastha Pyala food orders, or assist with GST/ITR/licensing consultations. We never sell or rent your personal data.</li>
             <li><strong>Cookies &amp; Affiliate Tracking:</strong> Our website uses standard analytics and affiliate partner scripts (such as Cuelinks and EarnKaro) that may place cookies when you click outbound partner links (Zomato, Swiggy, HDFC, ICICI, SBI).</li>
             <li><strong>Contact for Privacy Queries:</strong> Rudraksh Verma Complex, Rau-Mandleshwar Road (SH-1), Gawali Palasia, Mhow, Indore (M.P.) - 453441 | Phone: +91 8823882888 | 24×7 API: +91 7987011696.</li>
@@ -1365,11 +1385,12 @@
   <!-- Cuelinks Auto-Monetization Script (Channel ID: 340497) -->
   <script type='text/javascript'>
       var cId = '340497';
+
       (function(d, t) {
         var s = document.createElement('script');
         s.type = 'text/javascript';
         s.async = true;
-        s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/') + 'cuelinksv2.js';
+        s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/')  + 'cuelinksv2.js';
         document.getElementsByTagName('body')[0].appendChild(s);
       }());
   </script>
