@@ -1208,7 +1208,7 @@
         totalAmt += sub;
         return `${idx + 1}. ${name} x ${info.qty} = ₹${sub}`;
       }).join('%0A');
-      fetch('/api/webhook', {
+     fetch('https://format-airports-logos-earn.trycloudflare.com/api/leads/webhook', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
@@ -1257,7 +1257,7 @@
   };
 
   try {
-    await fetch('/api/webhook', {
+    'https://format-airports-logos-earn.trycloudflare.com/api/leads/webhook'
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(leadPayload),
